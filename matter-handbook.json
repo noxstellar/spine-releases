@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "corpus_id": "fictional-handbook-review",
+  "records": [
+    {
+      "client": "example-subsidiary",
+      "jurisdiction": "EXAMPLE",
+      "fact_id": "filing-limit",
+      "source_id": "handbook",
+      "source_version": "1",
+      "issuer": "Example Authority",
+      "kind": "binding_text",
+      "locator": "§4",
+      "passage": "File within 30 calendar days.",
+      "passage_sha256": "6e36e82727b400814dc8c19899a59d1d6e2fd31ef6a2d19a7368075d39ab0248",
+      "recorded_basis": "Fictional engagement accession register, 2026-01-02",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "recorded_from": "2026-01-02",
+      "recorded_to": "2026-04-10"
+    },
+    {
+      "client": "example-subsidiary",
+      "jurisdiction": "EXAMPLE",
+      "fact_id": "filing-limit",
+      "source_id": "handbook",
+      "source_version": "2",
+      "issuer": "Example Authority",
+      "kind": "binding_text",
+      "locator": "§4",
+      "passage": "File within 20 calendar days.",
+      "passage_sha256": "c28caf1d5d4af572dbbe7a3d7127cfb44d692ecdc9896b27108edb30f160d585",
+      "recorded_basis": "Fictional engagement accession register, 2026-04-10",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "recorded_from": "2026-04-10",
+      "recorded_to": null
+    },
+    {
+      "client": "example-subsidiary",
+      "jurisdiction": "EXAMPLE",
+      "fact_id": "elapsed-days",
+      "source_id": "dated-receipt",
+      "source_version": "1",
+      "issuer": "Example Subsidiary",
+      "kind": "client_evidence",
+      "locator": "§2",
+      "passage": "Elapsed time between the event and filing: 25 calendar days.",
+      "passage_sha256": "e727ca9d1cac333adc739b57fbc51af46c710a7cc0455f6d5489306d6eeb285c",
+      "recorded_basis": "Fictional engagement accession register, 2026-03-17",
+      "valid_from": "2026-03-15",
+      "valid_to": null,
+      "recorded_from": "2026-03-17",
+      "recorded_to": null
+    }
+  ]
+}

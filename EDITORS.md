@@ -7,6 +7,12 @@ owns the task and model connection; the editor supplies chat, file and terminal
 tools, permission prompts and session UI. Use the same provider setup as the CLI.
 Spine does not currently publish its own VSIX or JetBrains Marketplace plugin.
 
+For a point-in-time review of a law, standard or internal rule, open the
+workspace created for the selected subject and both dates. The reviewer
+can inspect the evidence and control the goal from a compatible ACP client.
+Applications that only need a verified source or calculation can use the
+read-only MCP server. [Grounded review](GROUNDED_REVIEW.md) · [ACP controls](ACP.md)
+
 Public v0.2.1 includes ACP v1, session persistence, modes and client tools.
 The configurations below follow the clients' published documentation, checked
 on 16 November 2026. Spine's protocol has automated integration coverage; these
@@ -91,7 +97,7 @@ Copilot custom-agent instruction file alone does not run Spine's Rust runtime.
 | Permissions | ACP client prompts for tool actions. Editor permission settings are separate from model settings. |
 | Sessions | Load stored conversation and its tool results. An interrupted uncertain action is not silently retried. |
 | Steering | Spine supports `_spine/steer`; a client's mid-run input UI must use that extension to steer a pending turn. Standard support alone does not establish this UI behavior. |
-| Long-running goals | Unreleased 0.3 adds `_spine/goal`. Generic editor clients need explicit support to display its acceptance, questions and event controls; use the goal CLI until then. |
+| Long-running goals | Spine 0.3 exposes review holds, amendments, resumption, questions, event waits and acceptance through `_spine/goal`. Use the CLI from a second terminal if the editor lacks those controls. [Operator guide](GOALS.md#hold-a-recursive-review) |
 | Autocomplete | ACP task assistance does not provide inline next-token code completion. That would require separate editor integration. |
 
 For a dedicated Spine plugin, keep it a thin ACP client: launch the installed
@@ -110,9 +116,16 @@ and uses the native reader for current persisted-file evidence. Client outputs,
 unsaved buffers and remote editor state do not become inspected evidence.
 Changing capabilities during retained work requires explicit eligible recovery.
 Built-in native tools and the owned history tools remain required; arbitrary
-external MCP/custom providers are outside this profile. See [native assessed goals](GOALS.md#native-assessed-goals-through-acp).
+external MCP/custom providers are outside this profile. See [assessed durable goals through ACP](GOALS.md#assessed-durable-goals-through-acp).
 
-These are protocol/compiled-binary controls. A particular editor still needs UI
-support for `_spine/goal` questions, answers and acceptance before this is a
-qualified end-to-end editor workflow. The ordinary editor configuration examples
-above retain their own supported scope.
+In an installed RegTech test, an ACP client opened the matter workspace, read
+the goal status and held the review after a child had read an eligible source,
+while its return request was in flight. The operator used the CLI to inspect
+the source and trace and to amend the goal. A fresh ACP process resumed the
+review, and the CLI recorded acceptance of the corrected candidate. Hold and
+resume requests from a different workspace were refused.
+
+An editor needs a UI for `_spine/goal` to expose these controls. Use
+`spine matter report GOAL_ID` in a second terminal to see the hold phase,
+read the selected sources and locate the active task trace.
+[Consultant workflow](REGTECH.md#start-and-supervise-the-engagement)

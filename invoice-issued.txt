@@ -1,0 +1,3 @@
+Fictional invoice INV-702 | Linden Works to Alder Markets | 2026-02-15
+Replacement stock, lot R3. Currency: USD. Amounts in minor units.
+Gross invoice total: 499999 USD cents.

@@ -2,16 +2,24 @@
 
 > **Version scope:** This public copy preserves the guide’s release and development labels. Features marked unreleased are not available in an older installed binary. Private-source links require repository access.
 
-This reference covers the installed launcher and Rust host as inspected on
-17 November 2026. **The published release is v0.2.1.** Sections marked **0.3
-development** describe unreleased work under qualification, not capabilities
-already delivered by the public installer. Check your binary with `spine --version`.
+This reference covers the installed launcher and Rust host. Check your binary
+with `spine --version`. Sections marked **0.3** describe that version's
+interfaces, including experimental settings. Version-specific notes identify
+v0.2.1 behavior. [Latest stable release](https://github.com/noxstellar/spine-releases/releases/latest)
 
 The usual starting point is `spine setup`, followed by
 `spine run /absolute/workspace 'your task'`. Advanced settings are process
 environment variables. AUTO chooses direct work or recursive delegation;
 there is no mandatory difficulty classifier or automatic selection of the
 highest reasoning effort.
+
+For v0.3 regulatory advice, use `spine matter start` with `--question` to bind the source
+database digest, subject, jurisdiction, effective date and knowledge cutoff.
+The resulting goal grants its evidence reader and goal history to the
+recursive tasks. For another agent, configure `spine mcp` as a stdio server
+and pass the same pinned database and scope at startup. Its read and verify
+tools work offline. For an application with interactive review, launch
+`spine acp`. [Grounded review and MCP](GROUNDED_REVIEW.md) · [ACP client setup](ACP.md)
 
 - [Provider setup and saved settings](#provider-setup-and-saved-settings)
 - [Effort, context and execution limits](#effort-context-and-execution-limits)
@@ -89,7 +97,7 @@ checked-in configuration or example. The launcher does not automatically use
 3. Launcher defaults apply next. In particular, it selects snapshot history.
 4. The raw Rust binary does not read the launcher's saved profile. It requires
    model/endpoint environment settings and defaults to replay history.
-5. **0.3 development:** a durable goal's stored `mode`, `period` and `lifetime`
+5. **0.3:** a durable goal's stored `mode`, `period` and `lifetime`
    govern its work periods. Ordinary run-limit environment settings do not
    replace those stored limits; model/provider settings still come from the host.
 
@@ -133,6 +141,25 @@ SPINE_REASONING_EFFORT=high spine run /absolute/workspace 'Audit this proposal'
 # Return to provider default; an empty string is still an explicit string.
 unset SPINE_REASONING_EFFORT
 ```
+
+For local `qwen3:8b` on Ollama 0.35.1, the Chat Completions endpoint accepts
+`none` to turn thinking off. Set the profile before starting a durable goal
+and keep it on restart. The installed Qwen template handles the setting, so
+the task prompt needs no special suffix.
+
+```sh
+export SPINE_MODEL_ENDPOINT=http://127.0.0.1:11434/v1/chat/completions
+export SPINE_MODEL=qwen3:8b
+export SPINE_REASONING_EFFORT=none
+```
+
+`SPINE_MAX_OUTPUT_TOKENS` controls the separate per-request output allowance.
+Nine of 17 requests in a local study with provider-default reasoning reached
+their 2,048-token output limit without a tool call. All 17 used the default
+profile. The stock Qwen3 8B template on this Ollama version also rendered two
+workspace function declarations as invalid JSON in a separate rendering check.
+Changing the reasoning effort controls thinking. Tool rendering depends on the
+installed template. [Measured requests and provider mapping (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-18-local-six-8b/provider-profile.md) · [Tool rendering on this profile (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-18-local-three-client-render/README.md)
 
 Effort can affect response time and output-token use. Output reservations and
 all run/period limits still apply. Sampling controls are independent: unset
@@ -182,7 +209,7 @@ invocation and an ordinary ACP prompt turn:
 
 There is no `SPINE_MAX_TURNS` setting. `SPINE_MAX_STEPS` means model decisions,
 not user messages or weeks of supervision. Ordinary runs are bounded; use durable
-goals in the **0.3 development build** for continuation across settled periods.
+goals in **Spine 0.3** for continuation across settled periods.
 Separate ordinary ACP prompts have separate per-turn accounts, not a shared
 session-wide spending ceiling. A durable goal adds that shared lifetime account.
 
@@ -230,8 +257,8 @@ them, nor qualification of every combination.
 | `SPINE_STEERING` | `1` | `0` disables CLI stdin steering for batch runs; `1` enables safe-boundary updates. Ordinary runs allow 64 prompts / 65,536 bytes total, 16,384 bytes per prompt. ACP uses its explicit steering extension. |
 | `SPINE_RESUME_FAILURE_REPORT` | Unset | Path to an eligible closed error report. Requires matching executable/task/profile and original limits/account; never replay an unknown effect. Unsupported for ACP and durable goals. |
 | `SPINE_REQUEST_JOURNAL` | Retained journal path on eligible resume | Alternate location of the same verified journal; not a new allowance. New runs create `REPORT_FILE.requests.jsonl` regardless of this override. |
-| `SPINE_GOAL_DRIVE` | **0.3 development:** `continuous` | `continuous` watches pending goals and resumes on answers/events; `until_wait` yields control at a wait/attention boundary. No model polling during waits. |
-| `SPINE_TRACE` | **0.3 development:** unset/off | `0` or `off`; `1` or `summary`; `details`. Writes a bounded public execution trace beside each report; details may include workspace/tool previews. No private reasoning. |
+| `SPINE_GOAL_DRIVE` | **0.3:** `continuous` | `continuous` watches pending goals and resumes on answers/events; `until_wait` yields control at a wait/attention boundary. No model polling during waits. |
+| `SPINE_TRACE` | **0.3** Off for ordinary runs and non-matter goals. Summary for matter goals. | Unset, `0` and `off` apply these defaults. `1` or `summary` records execution events beside each report. `details` adds bounded previews of public task and tool content. Both modes omit private reasoning. |
 
 An explicit request account replaces the default object in full:
 
@@ -264,7 +291,7 @@ model adapter; simply naming models from two unrelated providers is insufficient
 
 | Variable | Default / accepted values | Effect |
 | --- | --- | --- |
-| `SPINE_CONTEXT` | `embedded` when feature + `.spine/memory` exist, otherwise `workspace` | `workspace`, `embedded`, `empty`. Embedded requires the `embedded-rag` build feature. Empty disables automatic retrieval, not explicit tools or task/history input. |
+| `SPINE_CONTEXT` | v0.2.1 selects `embedded` for an initialized store. 0.3 defaults to `workspace`. | In 0.3, `workspace` and `embedded` include supplemental workspace evidence. `empty` omits that evidence. Every mode includes freshly verified project memory on each provider request. |
 | `SPINE_MODEL_HISTORY` | Launcher `snapshot`; raw host `replay` | Snapshot sends public state; replay reconstructs public action/tool turns. Provider-private reasoning is not retained. |
 | `SPINE_SNAPSHOT_TRANSPORT` | `state` | `state` or `tool_turns`. Tool turns requires native + snapshot; incompatible with Responses. |
 | `SPINE_COMPACT_ASSIGNMENTS` | `0` | Experimental `0`/`1`; requires snapshot + state transport. Aliases only exactly equal trusted original request, local goal and current instruction strings, with at least 512 net message bytes saved including protocol overhead. Small/ineligible requests keep their existing rendering. Canonical state, history and request limits stay unchanged; enabled policy is bound to the durable profile. Token/latency savings and equivalent model behavior are not yet live-qualified. |
@@ -283,7 +310,7 @@ model adapter; simply naming models from two unrelated providers is insufficient
 | `SPINE_TOOL_IMAGE` | Saved pinned worker image | Required digest-pinned Docker image; no implicit pull during execution. |
 | `SPINE_DOCKER_CONTEXT` | Saved context; raw host uses Docker's default selection | Docker daemon/context to use. |
 | `SPINE_TOOL_MEMORY_MIB` | `512` | Positive Docker-worker memory limit in MiB. |
-| `SPINE_TOOL_CACHE_VOLUME` | `auto` for standalone; absent for reference example | `auto` derives a UID/image-specific volume; otherwise a valid Docker volume name. An empty string is invalid; there is no documented `off` sentinel. |
+| `SPINE_TOOL_CACHE_VOLUME` | `auto` for standalone; absent for reference example | `auto` derives a UID/image-specific volume; otherwise a valid Docker volume name. Each volume permits one active worker. Overlapping jobs using the same volume fail worker initialization. An empty string is invalid; there is no documented `off` sentinel. |
 | `SPINE_TOOL_SERVER` | Embedded/bundled workspace server | Optional caller-owned server file outside the workspace. Docker must be able to mount it; bytes are fingerprinted. |
 | `SPINE_PROTECTED_PATHS` | `[]` | JSON list of relative file paths mounted read-only; native Docker tools required. |
 | `SPINE_WORKSPACE_TOOLSET` | `full` | `full` or native-only `core`. Core reduces the workspace interface to list/read/read-many/search/edit/edit-many/write/run, preserving optional configured controls. |
@@ -305,15 +332,15 @@ Published studies qualify exact configurations, not every policy combination.
 | --- | --- | --- |
 | `SPINE_AUTO_WORKFLOW` | `agent` | AUTO policy. Other values: `adaptive`, `producer_handoff`, `implementation_review_handoff`, `test_first_handoff`, `staged_handoff`, `implementation_test_handoff`, `obligation_test_handoff`, `evidenced_test_handoff`, `direct_test_handoff`. Other modes keep their own policy. |
 | `SPINE_VERIFICATION_POLICY` | Unset | JSON `{ "id": "…", "checks": [{"name":"…","arguments":{}}], "effect_tools": ["…"] }`. Exact caller-owned ToolCalls define observed checks; no semantic correctness oracle. Native tools required. |
-| `SPINE_RETURN_VERIFICATION` | `off` | **0.3 development, experimental:** `consumer` holds recursive child results for parent inspection, repair, questions and acceptance as input. `adaptive` additionally permits child escalation to a separate reviewer and requires a separate judgment for complete goal candidates. Adaptive requires the native durable profile below; ACP support binds the concrete client catalog and owned session history. Both share ordinary limits; judgment is fallible and never replaces goal acceptance. |
-| `SPINE_REVIEW_MAX_OUTPUT_TOKENS` | `1024` | **0.3 development:** integer `1`–`2048`, for adaptive independent-review responses. The actual cap is the smaller of this setting and the selected role model’s output cap; ordinary account limits still apply. |
+| `SPINE_RETURN_VERIFICATION` | `off` | **0.3, experimental.** `checks` evaluates declared artifact predicates on native DIRECT goal completions. `consumer` holds recursive child results for parent inspection, repair, questions and acceptance as input. `adaptive` also supports a separate reviewer for uncovered completions. Select `auto` at native durable-goal creation to check predicates before reviewing uncovered work and require the owner's final decision for partial coverage. All modes charge the existing allowance. [Checks-only goal setup](GOALS.md#checks-only-verification-03-development) |
+| `SPINE_REVIEW_MAX_OUTPUT_TOKENS` | `1024` | **0.3:** integer `1`–`2048`, for adaptive independent-review responses. The actual cap is the smaller of this setting and the selected role model’s output cap; ordinary account limits still apply. |
 | `SPINE_PUBLIC_CHECK_SET` | Unset | JSON with optional `preparation` ToolCalls and `author_preparation` check indices; check calls come from the verification policy. Exposes the configured aggregate action. |
 | `SPINE_CALLER_RESERVE` | Applicable default: tools `min(max_tools/3,8)`, decisions `min(max_steps/4,6)` | JSON with exactly integer `tools` and `decisions`; supported by AUTO adaptive/producer/implementation-review policies. Explicit reserve must leave producer capacity and fund checks plus delivery. |
 | `SPINE_DIRECT_CALLER_TOOL_RESERVE` | `min(max_tools/3,8)` | Positive explicit tool reserve only for `direct_test_handoff` with a native public check set; must fit its configured checks and leave producer capacity. |
 | `SPINE_BUDGET_AWARE_ACTIONS` | `1` standalone; `0` reference example | `0`/`1`; constrains offered actions to remaining shared capacity. Does not replenish limits. |
 | `SPINE_VALIDATION_GUIDANCE` | `0` | `0`/`1`; guidance based on observed check state; not another model judge. |
 | `SPINE_RATE_LIMIT_RECOVERY` | `0` | `0`/`1`; recoverable HTTP 429 waits use numeric `Retry-After` up to 60 seconds, or 5 seconds if absent. Unsupported/date-form delays remain fatal. The next decision needs a new reservation under unchanged limits. |
-| `SPINE_PROVIDER_FAILURE_MODE` | `repair` | **0.3 development, experimental:** `suspend` ends the current execution on HTTP 500/502/503/504 with typed provider attention and retains charged work. It makes no retry or fallback. `repair` preserves existing server-error recovery. Successful malformed decisions, 429 and timeouts before a known server-failure status are unchanged. |
+| `SPINE_PROVIDER_FAILURE_MODE` | `repair` | **0.3, experimental:** `suspend` ends the current execution on HTTP 500/502/503/504 with typed provider attention and retains charged work. It makes no retry or fallback. `repair` preserves existing server-error recovery. Successful malformed decisions, 429 and timeouts before a known server-failure status are unchanged. |
 
 For a newly configured run, `export SPINE_PROVIDER_FAILURE_MODE=suspend` prevents
 repeated decisions against an unavailable service. This setting is bound to saved
@@ -339,22 +366,24 @@ policies; historical staged policies and the native public-record envelope are
 not supported. When public work records are enabled, use their `assistant_text`
 transport. Native Chat Completions, structured decisions and Responses retain
 their existing provider requirements. This first consumer mode does not add an
-independent root reviewer. The [adaptive default (private source)](https://github.com/noxstellar/spine/blob/93baea8d83068ce25472a83518b93045304b6d49/rust/VERIFICATION_DESIGN.md) still
+independent root reviewer. The [adaptive default (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/VERIFICATION_DESIGN.md) still
 requires efficacy, overhead and durable-state qualification.
 
 The development SDK separately exposes `RootReviewConfig` and `step_reviewed`
 with an explicit trusted evidence policy. Its configured output ceiling is
 1–2,048 tokens. It preserves review attempts and typed final audit records; see
-the [SDK controls and limits (private source)](https://github.com/noxstellar/spine/blob/93baea8d83068ce25472a83518b93045304b6d49/rust/proofs/2026-11-17-independent-root-review/README.md).
+the [SDK controls and limits (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-independent-root-review/README.md).
 This low-level SDK interface is distinct from the native adaptive goal mode below.
-`auto` remains an unaccepted value for `SPINE_RETURN_VERIFICATION`; it is not a
-shortcut for adaptive review.
+The native durable-goal CLI records an explicit `auto` selection when creating
+a goal. A fully covered DIRECT goal can use the existing predicate checks
+without permitting an inspector. An uncovered or delegating goal must authorize
+the inspector explicitly. The default remains `off`. [Auto goal setup](GOALS.md#creation-bound-auto-verification)
 
-The current development profile is `consumer_v3`. It retains the bounded questions
+The 0.3 consumer profile is `consumer_v3`. It retains the bounded questions
 (at most 8,192 UTF-8 bytes) introduced in `consumer_v2`. The runtime exposes a typed suspension and saves the unresolved child;
 repeated suspended steps consume no model, context or tool calls and no active
 execution time. An accepted answer is trusted steering, not permission to accept
-the old result. The [native durable profile (private source)](https://github.com/noxstellar/spine/blob/93baea8d83068ce25472a83518b93045304b6d49/rust/proofs/2026-11-17-native-consumer-goals/README.md)
+the old result. The [native durable profile (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-native-consumer-goals/README.md)
 now preserves this behavior across work periods and supervisor restarts.
 Earlier `consumer_v1` and `consumer_v2` checkpoints retain their original executable/profile;
 changing the interface does not authorize resetting their accounting.
@@ -389,21 +418,31 @@ The matched-evaluation launcher has an additional experimental configuration:
 `SPINE_COMMON_READ_INSPECTION_SHA256` pins the descriptor bytes. Both are unset
 by default and must be supplied together. They require consumer mode, native
 tools and the exact configured common-worker bridge. The host validates the
-owned files, bridge/frontend/configuration identities and eight-tool catalog;
-the supervisor separately binds the worker, transport and complete read result.
-This admits the existing `workspace.read` with exactly `{"path":"relative/file"}`
-during pending review, without adding a tool or changing its ordinary result.
-The launcher owns this setup; these settings are not a generic permission to
-trust external MCP read annotations. Actual contained qualification is separate
-from the offline configuration controls. Neither setting enables durable goals
-or changes the default verification policy.
+owned files, bridge/frontend/configuration identities and eight-tool catalog.
+The supervisor separately binds the worker, transport and returned file bytes.
+The descriptor's `policy` determines which existing tools the parent can use
+while a child result is pending.
+
+| Descriptor policy | Admitted calls |
+| --- | --- |
+| `owned_common_full_read_v1` | `workspace.read` with exactly `{"path":"relative/file"}`. |
+| `owned_common_full_read_v2` | The same single read, plus `workspace.read_many` with exactly `{"paths":["first.txt","dir/second.txt"]}`. |
+
+A batch accepts 1–64 distinct canonical relative paths in caller order. The
+worker's shared content limit is 32,768 bytes. One batch consumes one ordinary
+tool call. If a requested member fails, the worker can return individually
+verified reads alongside indexed errors. The whole batch is then incomplete
+and the child stays pending for the parent's next decision. Each receipt
+identifies the revision observed for that call. This descriptor applies only
+to ordinary consumer runs through the matched-evaluation launcher. Durable
+goals use the separate native configuration described below.
 
 ```sh
-# Unreleased experimental consumer assessment, using your configured provider.
+# Experimental consumer assessment in Spine 0.3, using your configured provider.
 SPINE_RETURN_VERIFICATION=consumer spine run /absolute/workspace 'your task'
 ```
 
-**0.3 development durable consumer goals are opt-in and native-only.** Use
+**Spine 0.3 durable consumer CLI goals are opt-in and native-only.** Use
 `SPINE_NATIVE_TOOLS=1`, no custom `SPINE_TOOL_SERVER`, no external MCP or arbitrary client providers,
 and the stored `require_acceptance` completion policy. An explicit root tool scope
 must include `goal_history`. The same-child state, pending question, original
@@ -411,25 +450,30 @@ workspace baseline and spent counters survive safe periods and restarts. Changed
 model/endpoint/effort/context/tool/profile settings reject before escrow; do not
 silently change a retained execution's profile. `SPINE_VERIFICATION_POLICY` and
 `SPINE_PUBLIC_CHECK_SET` remain unsupported for goals. Ordinary runs and existing
-external integrations retain their documented modes. See [goal examples](GOALS.md#consumer-verification-03-development).
+external integrations retain their documented modes. The narrow attached-ACP
+exception is separately documented below; it does not broaden CLI/standalone
+admission. See [goal examples](GOALS.md#consumer-verification-03-development).
 
 ### Native adaptive verification (0.3 development)
 
 `SPINE_RETURN_VERIFICATION=adaptive` is an experimental native durable-goal
-profile for macOS/Linux development builds. **The default remains `off`; v0.2.1
-is unchanged.** Efficacy and overhead must be measured before a default change.
+profile for macOS/Linux builds of Spine 0.3. **The default is `off`.** Efficacy
+and overhead must be measured before a default change.
 Use built-in native tools, `require_acceptance`, and `goal_history` in any explicit
-root tool scope. Custom native servers, external MCP and arbitrary client providers, ordinary
-standalone runs remain outside this profile. Attached ACP goals can use the native profile
-with the concrete session client and no external MCP servers. Client read/write/terminal
-actions retain their exact permissions; their outputs are not native inspected evidence.
-The complete enabled client catalog is bound across restart, including its schemas.
-An explicit ACP root scope must include both `goal_history` and `session.history`.
-See [native assessed ACP goals](GOALS.md#native-assessed-goals-through-acp).
+root tool scope. Custom native servers, arbitrary injected providers and ordinary
+standalone runs remain outside this profile. Attached ACP goals can use the
+concrete session client; client read/write/terminal actions retain their exact
+permissions and their outputs are not native inspected evidence. The complete
+enabled client catalog is bound across restart, including its schemas. An explicit
+ACP root scope must include both `goal_history` and `session.history`. The narrow
+attached-ACP external-provider exception below is separately bound and does not
+make generic MCP providers assessed evidence. See [assessed ACP goals](GOALS.md#assessed-durable-goals-through-acp).
 
-Parent assessment still holds a child pending. The parent can inspect, repair,
-ask a question or request independent review; there is no mandatory extra reviewer
-for every child. A complete goal candidate requires independent judgment before
+Parent assessment holds a child pending while the parent inspects, requests repair,
+asks a question or requests independent review. To require independent review before
+accepting every delegated child in the goal, set `"child_review": "required"` in
+the goal's `completion` object. By default the parent chooses whether to escalate.
+A complete goal candidate requires independent judgment before
 it reaches the existing goal acceptance checks or operator decision. Valid
 unfinished period results and waits do not request whole-goal review.
 
@@ -456,9 +500,50 @@ accepted corrections require fresh validation. A supported judgment is a fallibl
 model observation, not a machine check or final goal acceptance. See
 [the goal workflow](GOALS.md#adaptive-verification-03-development).
 
+### Assessed ACP external providers (0.3 development)
+
+The current Unix assessed attached-goal guardian path admits no MCP descriptor or
+one concrete client-supplied **local stdio** MCP descriptor only with
+`SPINE_RETURN_VERIFICATION=consumer` or `adaptive`, built-in native tools, no
+custom `SPINE_TOOL_SERVER`, `require_acceptance`, owned session history and an
+explicit root scope. HTTP and multiple descriptors reject rather than being
+presented as guardian-protected. That scope must include `goal_history`,
+`session.history`, and every name in the complete discovered external catalog;
+the host never widens it. Generic/trait-injected providers, custom native servers,
+unassessed attached and ordinary unattached sessions, client filesystem/terminal
+capabilities, public-network qualification and default rollout remain out of
+scope. Non-Unix uses the existing direct path and is not qualified by this
+guardian control.
+
+The guardian owns that one child outside ACP's process group. In the frozen
+Darwin/Unix control, discovery completes before any `tools/call`; after ACP is
+hard-killed, an independent controller observes the guardian and exact child
+group absent, while a fresh load and rejected prompt make no provider or MCP
+replay. This is not a durable closure receipt, actual `EPIPE` observation,
+dispatch/reply/persistence coverage, exactly-once/reconciliation, generic
+supervision, production-readiness, or release claim. See the
+[external-child guardian proof (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-external-child-guardian/README.md).
+
+Retained executions bind the exact supplied external configuration and complete
+discovered catalog with SHA-256 equality digests, not raw commands,
+environment/header values or credentials. A configuration change rejects before
+provider startup, accepted correction or period reservation. A catalog change is
+discovered by a new connection and rejects before correction/model work. Literal
+configured environment/header values are withheld from catalog/output, but this
+is not a general transformed-secret detector. External output remains ordinary
+context: it cannot establish inspection evidence, review support or acceptance.
+
+The earlier [external ACP lifecycle proof (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-external-adaptive/README.md)
+is a historical source-`ce79a81` control that exercised one stdio and one
+loopback HTTP connection, catalog/configuration drift refusal, stdio reaping and
+HTTP `DELETE`. It does not enlarge the current Unix guardian topology. Its
+later [uncertain-effect fence (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-uncertain-effect/README.md)
+also remains a separate one-local-stdio cancellation/reload record, not automatic
+reconciliation or an exactly-once guarantee.
+
 ## Durable goals: optional overall limits (0.3 development)
 
-**Not in v0.2.1.** The new host supervisor is being qualified. It owns the goal
+**Requires Spine 0.3.** The host supervisor owns the goal
 across bounded work periods and keeps pending questions/events durable. An
 omitted `lifetime`, or explicit `"lifetime": null`, means **no configured overall
 request/token/tool/time/period cap**. It does not mean unknown external effects
@@ -613,7 +698,7 @@ live/uncertain work, legacy receipts and inode-changing imports reject. Reports
 and journals retain their fixed bounds. Supersession retains obligations,
 effects and spending as unfinished history, settles any previously uncommitted
 consumption once, and charges a new root normally. The native-only consumer
-profile now passes [integrated restart and recovery controls (private source)](https://github.com/noxstellar/spine/blob/93baea8d83068ce25472a83518b93045304b6d49/rust/proofs/2026-11-17-native-consumer-goals/README.md).
+profile now passes [integrated restart and recovery controls (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-native-consumer-goals/README.md).
 
 ## ACP, MCP, sessions and memory
 
@@ -646,6 +731,12 @@ environment entries / 64 KiB; they do not inherit the provider key. Resolve any
 MCP credentials in the client's own secret store. Connection descriptors are
 not persisted in transcripts.
 
+Those limits describe generic, unassessed attached, and unattached direct ACP MCP
+handling. The current Unix assessed attached-goal guardian gate is intentionally
+stricter: it accepts zero or one local stdio descriptor and rejects HTTP and
+multiple descriptors; only that narrow path has an external-child hard-kill
+qualification.
+
 External/client effectful tools require the ACP client's exact allow-once
 decision. Native read-only tools and session history can omit that prompt.
 Spine's built-in coding tools include read, write, exact edit, search and explicit
@@ -660,9 +751,9 @@ tools. There is no built-in web-search provider configured by these variables.
 | Incoming ACP frame | 1 MiB newline-delimited UTF-8. |
 | Prompt/final content | 256 KiB, 1–64 content blocks. |
 | Public turn updates | 2 MiB / 1,024 updates with reserved final-output capacity. |
-| In-flight ACP steering | Ordinary turn: `_spine/steer`, up to 64 messages / 64 KiB, 16 KiB per message. **0.3 development goals:** no overall input-message count/byte cap; each message remains bounded and archived. |
+| In-flight ACP steering | Ordinary turn: `_spine/steer`, up to 64 messages / 64 KiB, 16 KiB per message. **0.3 goals:** no overall input-message count/byte cap; each message remains bounded and archived. |
 | Project memory | `.spine/memory/` Markdown; `.spine/cache/` disposable index. |
-| Goal storage (**0.3 development**) | `$XDG_STATE_HOME/spine/goals`; durable accounting separate from session history. |
+| Goal storage (**0.3**) | `$XDG_STATE_HOME/spine/goals`; durable accounting separate from session history. |
 
 Use `spine memory init WORKSPACE`, `spine memory refresh WORKSPACE` and
 `spine memory search WORKSPACE 'query'`. Memory retrieval requires the
@@ -734,8 +825,8 @@ spine run --mode auto /absolute/workspace \
 
 This uses the gateway's default effort. To choose effort, add a value the gateway
 and model actually support. Every child shares this run's existing limits.
-Longer goals should use the 0.3 development goal interface after its release
-qualification, rather than setting arbitrary enormous per-run limits.
+For work that spans several periods, the Spine 0.3 durable goal interface
+carries the objective and acceptance requirements across each period boundary.
 
 ### Explicit OpenAI Responses configuration for a raw binary
 
@@ -758,9 +849,13 @@ spine trace /outside/workspace/report.json.trace.jsonl
 spine trace /outside/workspace/report.json.trace.jsonl --html /outside/workspace/trace.html
 ```
 
-Use the report location printed by your invocation. Tracing defaults off.
-`details` adds bounded public previews; a graph shows observed execution, not
-proof that the task's answer is correct. Trace storage is bounded to 8 MiB /
+Use the report location printed by your invocation. For a running matter,
+`spine matter report GOAL_ID` returns the active trace path. A matter records
+at least a summary even with `SPINE_TRACE=0` or `off`. Ordinary runs and
+non-matter goals default to tracing off. The graph shows observed execution,
+and `details` adds bounded previews of public task and tool content. Check the
+task's conclusions against the underlying evidence.
+Trace storage is bounded to 8 MiB /
 10,000 records; a row is at most 16 KiB and individual previews at most 2,048
 bytes. These are compiled bounds, not additional environment settings.
 

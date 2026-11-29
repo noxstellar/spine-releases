@@ -2,165 +2,85 @@
 
 > **Version scope:** This public copy preserves the guide’s release and development labels. Features marked unreleased are not available in an older installed binary. Private-source links require repository access.
 
-**Spine 0.2.1** adds AUTO execution, ACP clients, persistent sessions, external
-MCP tools and local project memory.
+Spine is a **regulatory advisor and document assessment harness** for law,
+regulations, compliance obligations and the policies and standards they cite. Ask what to do next,
+which options the evidence supports or what information would change a
+decision. Spine binds the question to a subject, a rule set, an effective
+date and a cutoff for what was known. [Ask for advice](GROUNDED_REVIEW.md#ask-for-advice)
 
-Spine is a general-purpose AI agent harness written in Rust. Give it a goal and
-access to the tools and information the work needs. It can work directly or
-break a complex goal into smaller tasks, combine their results and continue.
-Research synthesis, data analysis, operational workflows and coding use the
-same execution core. The compiled core is distributed publicly; its source
-repository stays private.
+| Part of an answer or assessment | What can be verified |
+| --- | --- |
+| Source fact | Replay a pinned bitemporal database and reproduce the eligible issuer, edition, locator and exact quoted passage. Missing or overlapping records stay visible. |
+| Encoded rule result | Replay the supported operation with its pinned rule and cited inputs. The result depends on the supplied rule and the accuracy of its encoding. |
+| AI judgment | Inspect the proposed action, the rationale and the sources cited. A human decides whether to adopt the recommendation and can sign off on the exact candidate. |
+
+**The regulatory commands require Spine v0.3.** Run `spine --version` to
+check your installation. v0.2.1 provides the recursive runtime, MCP client,
+ACP sessions and project memory. In v0.3, applications can query a dated
+matter over MCP and use ACP to supervise a recursive review.
+[Download the latest stable release](https://github.com/noxstellar/spine-releases/releases/latest) · [Replay a filing answer offline](GROUNDED_REVIEW.md#replay-an-example-answer-offline) · [Compliance example](REGTECH.md)
 
 [Why Spine?](#why-use-spine) · [Install](#install) · [Setup](#set-up-once) · [Measurements](#qualification)
 
-## Configuration and editors
-
-The [complete configuration reference](CONFIGURATION.md) lists provider setup,
-all runtime settings/defaults, reasoning effort, context, recursion and execution
-limits, with examples. Effort is optional and provider-specific. The guide
-clearly marks durable goals, optional lifetime caps and traces as **unreleased
-0.3 development**, separate from the installed v0.2.1 behavior.
-New goals default to continuous supervision with no overall cap; individual
-work periods remain bounded and unanswered questions stay pending.
-A real Kimi goal trial completed three instructed work periods, waited for an
-answer without model calls, resumed and passed independent artifact checks:
-10 requests in 57.485 seconds. See [the goal guide](GOALS.md) for the evidence
-scope; this small result does not establish week-scale reliability or peer parity.
-See [editor integration](EDITORS.md) for VS Code and IntelliJ/JetBrains via ACP;
-there is no Spine-branded editor extension or completed GUI qualification yet.
-
-Development also includes opt-in consumer assessment: a parent can reject a
-child result and resume that child for correction before using its output.
-Development also adds [native adaptive goal review](GOALS.md#adaptive-verification-03-development):
-optional child escalation and required judgment of complete goal candidates.
-Its integrated controls pass child repair, question/restart and short-answer
-resumption. It is unreleased, remains off by default and still needs live task
-efficacy evaluation; see [the measured scope](GOALS.md#adaptive-verification-03-development).
-The experimental assignment encoder targets
-repeated prompt text, with live token and speed gains unproven. Both switches and
-their defaults are documented in [configuration](CONFIGURATION.md).
-
-A small frozen Kimi reviewer study caught four seeded incorrect candidates and
-supported four correct ones, including changed evidence and a misleading source
-note. Independent grading confirmed useful correction guidance. It used eight
-calls, 13,970 input / 5,952 output tokens and 64.567 seconds summed request time.
-This is unreleased factual-review evidence; actual repairs and whole-task
-reliability gains still need measurement. Verification remains opt-in.
-
-A subsequent live adaptive task produced correct artifacts but exhausted its
-12-request cap before reviewed completion. It exposed an evidence-format/feedback
-defect; the corrected source passes 1,069 default / 1,605 all-feature test
-invocations and the scripted CLI lifecycle control. The original failure remains
-recorded. These checks do not establish whole-task reliability gains or justify
-a default change; see [the current goal workflow](GOALS.md#adaptive-verification-03-development).
-
-Development also adds an opt-in [provider-failure setting](GOALS.md#provider-failures-03-development)
-that retains unfinished work and spending after a server error. Its actual CLI
-control makes zero additional requests while waiting or after restart. Existing
-operator recovery is still required; automatic provider resumption and a default
-change are not included.
-
 ## Why use Spine?
 
-**Choose Spine when you want a recursive agent inside your own application or
-workflow, with your choice of supported model and tools.** Its focus is scoped
-child tasks, explicit results returned to the parent, and one set of limits for
-the whole run. The same machinery handles research, operations and coding.
+Suppose an organization corrects a policy in August with effect from May.
+Someone reviewing a June decision needs the June rule as recorded in June.
+Someone reopening the same decision in September may need the correction.
+Spine keeps the effective date and the recorded cutoff independent and can
+reproduce both views of the same source database.
 
 ### The core: recursive call and return
 
-Spine represents a run as an explicit stack of task frames. A parent can hand a
-scoped assignment to a child and wait. That child uses tools or delegates again;
-when it finishes, the parent resumes with a structured record:
-`result`, `artifacts`, `validation` and `unresolved`. The original goal and
-constraints stay available throughout the tree.
-
-For long work, this separates **local investigation from overall coordination**.
-The child uses its own working history; the parent receives its findings and
-artifact references rather than the full investigation transcript. A review of
-source claims can stay separate from writing a recommendation, while the parent
-remains responsible for integrating the answer. AUTO decides where to split at
-run time and can keep a small task direct.
-
-This is most useful when a goal contains parts with clear inputs and checkable
-outputs: research synthesis, reconciling several datasets, incident analysis or
-changes across code modules. If every part needs the same shared detail, a split
-can lose context or repeat work. Task design and the model still matter.
-
-| What you need | What Spine gives you | Evidence today |
-| --- | --- | --- |
-| Break complex work into focused investigations | A child works with its own context and returns findings, artifacts, validation and unresolved issues; the parent integrates the result. | Earlier v0.2.1 research and operations AUTO both passed with real child work; the newer pilot used a child for operations only. |
-| Put an agent into an existing system | ACP sessions plus multiple MCP servers connect your application, company RAG and approved actions. | Installed-binary checks cover client tools, stdio/HTTP MCP and session reload. |
-| Keep delegation within a controlled run | Children share request, tool, time and task limits; their tool scopes cannot widen ancestor permissions. | Accounting and scope controls are tested; live AUTO runs retain child usage in their totals. |
-| Stay in control during longer work | In-flight steering, persistent ACP sessions and inspectable execution reports; uncertain interrupted effects are not automatically replayed. | Installed-binary steering, cancellation and no-replay checks pass. |
-
-For example, ask for a recommendation from supplied research sources. A child
-can audit calculations and source claims, then return its findings to the parent
-writing the recommendation. For an incident plan, the parent can draft the plan
-and delegate a review against the original records. Both workflows were observed
-in the earlier v0.2.1 AUTO runs. Deeper trees are supported, but those runs used one
-child each; they do not prove a benefit from deeper recursion.
+The parent can ask a child to trace a disputed clause or edition. The child
+works under the same source scope, dates and budget and returns findings,
+evidence references and open questions. The parent can use that result
+without copying the child's entire working transcript. Simple lookups can go
+directly to SQLite. The reviewer can inspect either branch, request a hold
+and revise the assignment. [Durable review controls](GOALS.md#hold-a-recursive-review)
 
 ### Does that make long work more reliable?
 
-Spine's execution controls are tested: descendants keep shared limits, scopes
-cannot widen, and uncertain interrupted effects are not automatically replayed.
-Those controls make a run bounded and inspectable. **Higher answer reliability
-than Codex or Claude Code has not been demonstrated.** A structured review can
-still be wrong, and a few selected task instances are not a reliability rate.
-
-Parent resumption after child completion is part of the recursive runtime.
-ACP session reload restores retained conversation, not an interrupted task tree;
-an uncertain unfinished turn blocks new work. Long work still needs explicit
-limits and review of its recorded results.
+A hold and a recorded answer survive a restart in the tested review
+workflow. The host tracks the task tree, spending and outstanding effects.
+Model accuracy still needs independent assessment on each proposed use.
 
 ### How does it compare with Codex and Claude Code?
 
-Both [Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents) and
-[Claude Code](https://code.claude.com/docs/en/sub-agents#let-subagents-spawn-their-own-subagents)
-also support delegation. Recursion is not exclusive to Spine. Choose Spine for
-the combination of configurable providers, ACP/MCP integration, explicit recursive
-handoffs and shared execution limits when that fits your system.
+The published comparisons measured coding, research or operations tasks.
+A comparison for legal or policy review would also need dated source
+versions, independently graded findings and the cost of obtaining a correct
+review. [Historical measurements and their limits](#qualification)
 
-**There are measured benefits, with specific limits:**
+## Configuration and editors
 
-| Measured comparison | Benefit observed | Tradeoff / scope |
-| --- | --- | --- |
-| Four-task development pilot, delegation enabled for all three harnesses | Spine AUTO accepted **3/4**, peers **2/4 each**; Spine covered every peer-passed instance. | Only two jointly accepted pairs per peer. AUTO used 9.75% fewer input tokens than Codex but 10.47% more than Claude by geometric mean, missing the fixed 10% improvement threshold; it was slower on both tasks. |
-| Two earlier Python coding tasks: Spine DIRECT vs Codex DIRECT | Both tasks accepted; Spine used **29.4% fewer input tokens and 17.9% fewer output tokens**. | Historical Rust 0.1.0 qualification binary, not current AUTO. Claude used fewer input tokens than Spine. The third, harder task failed in all three harnesses. |
-| Research: v0.2.1 AUTO vs Spine DIRECT | Both accepted; AUTO used **9.4% fewer input tokens** and 10 rather than 12 tool calls. | Output tokens rose 8.5%; requests stayed at 13 and elapsed time was similar. |
-| Operations: v0.2.1 AUTO vs Spine DIRECT | AUTO **performed a real child review and passed**; DIRECT failed for claiming an independent review that had not occurred. | Both produced correct artifacts. AUTO used 16 rather than 10 requests and took 216.7 rather than 150.1 seconds. |
-
-These are separate studies with one attempt per condition, using GPT-6.1 Sol
-with high effort requested. Token counts are not monetary costs. The newest
-pilot enabled peer delegation; only Spine AUTO's operations run actually used
-a child. Its common gateway preserved public history and excluded private
-reasoning for every harness, so it does not compare unrestricted vendor defaults.
-The earlier v0.2.1 research/operations study disabled peer delegation and retains
-its separate citation-check correction. **General superiority or full parity
-with Codex/Claude Code is not established.** See the
-[measurements and conditions](#qualification).
-
-Current tradeoffs: children run sequentially, public binaries target Apple Silicon
-macOS, source is private, and live-web research needs external search tools.
-If those constraints conflict with your workflow, the evidence does not justify
-switching from a harness that already meets your needs.
+Use the v0.3 MCP server when another agent needs verified source evidence.
+Use ACP when an application needs sessions, steering and human review.
+The deployment controls which external tools ordinary Spine runs can use.
+A grounded matter grants only its scoped evidence reader and goal history to
+recursive work. [Configuration](CONFIGURATION.md) · [ACP integration](ACP.md) · [Editor setup](EDITORS.md)
 
 ## Install
 
-**Apple Silicon macOS.** For the default native tools, install and start
-[Docker](https://docs.docker.com/desktop/setup/install/mac-install/). ACP clients
-using external tools can skip Docker. Install Spine:
+**Apple Silicon macOS.** Install the latest stable binary with the following
+commands, then check the installed version.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/noxstellar/spine-releases/main/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
+spine --version
 ```
 
 No Rust toolchain, GitHub login or administrator access is needed for the CLI.
 The installer verifies checksums and installs under `~/.local`. Add that PATH line
 to your shell profile to make the command available in future terminals.
+
+With v0.3 installed, you can rebuild the fictional filing register and verify
+its submitted answer locally before configuring a provider or starting Docker.
+For native tools that use the default container worker, start Docker before
+running provider setup. Direct execution on a trusted Mac and ACP clients with
+external tools have separate setup instructions.
+[Verify the filing example](GROUNDED_REVIEW.md#replay-an-example-answer-offline) · [Docker for Mac](https://docs.docker.com/desktop/setup/install/mac-install/) · [Tool host settings](OPERATIONS.md)
 
 ## Set up once
 
@@ -195,15 +115,17 @@ Model access depends on your provider account; examples are not quality guarante
 
 ## Run
 
+For v0.3, the grounded review walkthrough covers offline source selection,
+checking a rule and serving a scoped proof over MCP.
+To try the task interface introduced before v0.3, use a disposable
+workspace containing sample notes. [Grounded review walkthrough](GROUNDED_REVIEW.md)
+
 ```sh
-spine run ./research "Compare the supplied proposals and write a sourced recommendation"
-spine run ./incident "Reconcile the metrics and produce a safe recovery plan"
-spine run ./my-project "Find and fix the failing tests, then verify the fix"
+spine run ./sample "Summarize the meeting notes and cite each unresolved question."
 ```
 
-Type a new instruction and press Enter to steer an active run. Reports are saved
-outside the workspace. Review the changes before merging. The Docker worker has
-no network; install project dependencies in your workspace beforehand when needed.
+The ordinary run has writable workspace tools. Type a new instruction and
+press Enter to steer it. Reports are saved outside the workspace.
 
 Use `spine --help` for custom endpoints, Docker contexts and the original task-file
 interface. Re-run the installer to update to the latest official release.
@@ -216,10 +138,8 @@ goal, then returns its result, artifact references, observed validation and
 unresolved issues. Its parent resumes to integrate and check the work. Parent and
 sibling transcripts are not inherited wholesale; workspace files remain shared.
 
-For research, a platform comparison might split into search quality, cost and
-access-control investigations, with a child examining conflicting source claims.
-For operations, children can reconcile metrics and check a recovery schedule.
-Coding uses the same mechanism for implementation, inspection and integration.
+For a regulatory review, a parent could assign a disputed amendment to a
+child, then inspect the cited paragraph before relating it to a client record.
 **v0.2.1 executes children sequentially**; recursion can improve task organization
 but is no guarantee of better answers, lower cost or faster completion. AUTO
 allows simple tasks to stay direct.
@@ -308,14 +228,19 @@ spine memory refresh ./my-project
 spine memory search ./my-project "build and test commands"
 ```
 
-Memory commands need neither provider setup nor Docker. Markdown remains the
-source of truth; the local search index is disposable. Initialized workspaces
-automatically use bounded embedded retrieval, unless
-`SPINE_CONTEXT` overrides it. Project memory is separate from ACP conversation
-history and does not infer or save new facts automatically.
+Memory commands work without provider setup or Docker. Markdown holds the
+project notes and the local SQLite full-text index can be rebuilt. In v0.2.1, initialized
+workspaces default to `embedded` retrieval. Spine 0.3 defaults to `workspace`
+retrieval and checks the current Markdown notes against SQLite before each
+model request, for every `SPINE_CONTEXT` setting. ACP conversation history
+is stored separately. Recording a conversation does not add facts to project
+memory.
 
 ## Versions
 
+- **v0.3.0** adds dated regulatory questions, document assessment and detached
+  evidence replay. Work through the statute, standard, invoice and contract
+  examples with the installed CLI. [Law and standards](public-rules.md) · [Invoice and incident assessments](policy-assessments.md)
 - **[v0.2.1](https://github.com/noxstellar/spine-releases/releases/tag/v0.2.1):**
   AUTO/recursive execution, ACP sessions, MCP and client tools, project memory;
   published with passing release and installed-runtime checks.
@@ -329,18 +254,33 @@ Official releases use `vX.Y.Z` tags. The installer selects the latest official
 release by default. To pin a version:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/noxstellar/spine-releases/main/install.sh | sh -s -- 0.2.1
+curl -fsSL https://raw.githubusercontent.com/noxstellar/spine-releases/main/install.sh | sh -s -- 0.3.0
 ```
 
 The pipeline publishes a nightly prerelease after successful checks on each
 private source `main` push. This trigger takes effect when the workflow is merged
 into `main`; current official releases use the proven tag path. Nightlies are opt-in:
-replace `0.2.1` above with a complete version from the
+replace `0.3.0` above with a complete version from the
 [release list](https://github.com/noxstellar/spine-releases/releases), such as
 `0.2.1-nightly.20261115.42.1`. Versions and download assets are never overwritten.
 Nightly checks establish build and test results, not new model benchmark results.
 
 ## Qualification
+
+The v0.3 release checks exercise exact source quotations, dated rule selection,
+document intake, deterministic calculations and recursive supervision. Replay
+a filing answer, an invoice correction and a contractual deadline locally with
+the supplied inputs. Independent professional grading of AI recommendations on
+unfamiliar matters is planned after release. [Filing example](GROUNDED_REVIEW.md#replay-an-example-answer-offline) · [Invoice and incident assessments](policy-assessments.md)
+
+On eight fictional dated searches on candidate `ea4c01f7`, lexical retrieval
+found 8 of 24 required provision occurrences. Following declared references
+from the search results found all 24. The private macOS ARM64 package also
+passed a fresh installation, a v0.2.1 upgrade and nine scripted regulatory workflows.
+
+The following results measure specific historical tasks. Grounded review
+requires exact source and rule replay plus independent assessment of the
+interpretations delivered for each domain. [Review workflow](GROUNDED_REVIEW.md)
 
 **Closed development pilot, 16 November:** Spine AUTO accepted lookup, research
 and operations (**3/4**); Codex and Claude Code each accepted research and

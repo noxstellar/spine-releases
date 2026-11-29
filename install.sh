@@ -26,7 +26,7 @@ spine_install() {
                 'Default: latest official release; SPINE_RELEASE_REPOSITORY=noxstellar/spine-releases.' \
                 'Pin with SPINE_VERSION=X.Y.Z or X.Y.Z-nightly.YYYYMMDD.RUN.ATTEMPT.' \
                 'SPINE_BIN_DIR defaults to $HOME/.local/bin; SPINE_DATA_DIR to $HOME/.local/share/spine.' \
-                'Installs the macOS ARM64 CLI. Task execution also needs the documented Docker worker.'
+                'Installs the macOS ARM64 CLI. The default native tool host uses a Docker worker.'
             return ;;
     esac
     [ "$#" -le 1 ] || spine_fail 'expected at most one version argument; use --help'
@@ -176,7 +176,7 @@ spine_install() {
         *) printf 'Add this directory to your PATH: %s\n' "$spine_bin" ;;
     esac
     printf '%s\n' 'Next: spine setup (after adding its directory to PATH if needed).'
-    printf '%s\n' 'Task execution also requires Docker and the separately provisioned pinned worker.' \
+    printf '%s\n' 'Default native tools use Docker and the separately provisioned pinned worker.' \
         "Setup instructions: https://github.com/$spine_repo#readme"
 }
 

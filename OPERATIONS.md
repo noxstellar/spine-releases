@@ -2,12 +2,56 @@
 
 > **Version scope:** This public copy preserves the guide’s release and development labels. Features marked unreleased are not available in an older installed binary. Private-source links require repository access.
 
-Spine **0.2.1** is the current public release. Start with the
-[installer and provider setup](README.md) and [ACP integration guide](ACP.md).
+Use `spine --version` to check which settings apply to your installation.
+[Latest stable release](https://github.com/noxstellar/spine-releases/releases/latest) · [Installer and provider setup](README.md) · [ACP integration guide](ACP.md)
 This advanced reference also describes optional and historical execution profiles;
 their availability does not imply new task-competence qualification. Current
-results and limits are recorded in [STATUS.md (private source)](https://github.com/noxstellar/spine/blob/93baea8d83068ce25472a83518b93045304b6d49/rust/STATUS.md) and the
-[version history (private source)](https://github.com/noxstellar/spine/blob/93baea8d83068ce25472a83518b93045304b6d49/CHANGELOG.md).
+results and limits are recorded in [STATUS.md (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/STATUS.md) and the
+[version history (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/CHANGELOG.md).
+
+For a v0.3 advisory or review matter, keep the original sources and database under
+the curator's control. Retain its SHA-256 from trusted intake. Bind each
+review to its subject, governing context, effective date and knowledge
+cutoff. The development CLI prepares an isolated workspace containing the
+selected passages. Store exported proofs outside that workspace and replay
+them against the trusted database. For an external agent, launch one stdio
+MCP server with the same database digest and four scope arguments. A change
+of subject, jurisdiction or dates requires a new server.
+[Grounded review and MCP](GROUNDED_REVIEW.md) · [RegTech example](REGTECH.md)
+
+## Operate one advisory matter through MCP
+
+Give an application that may start, hold, amend, resume or cancel a matter its
+own stdio server. For example, the fictional filing case uses the following
+arguments. Set `DB_SHA` to the curator's independently retained database digest.
+The workspace's parent directory must exist. Give a new matter an unused
+workspace name. A reconnect uses the same workspace, scope and goal store.
+
+```sh
+spine mcp matter /cases/sources.sqlite "$DB_SHA" example-subsidiary EXAMPLE \
+  2026-03-31 2026-04-01 /cases/filing-question --limits /cases/limits.json
+```
+
+The optional limits file sets the new goal's work-period and lifetime budgets.
+The installed launcher loads the provider saved by `spine setup`. An
+application can also supply the provider through the host environment.
+Only `run_matter` calls it. For a client that only needs retrieval and proof
+replay, launch `spine mcp DATABASE DIGEST CLIENT JURISDICTION EFFECTIVE KNOWN`.
+
+| MCP tool | How to use it |
+| --- | --- |
+| `start_matter` | Send `{"question":"What should we do before closing this filing?"}`. Retain the returned `goal_id` and `revision`. |
+| `run_matter` | Send `goal_id` and `expected_revision` to run at most one work period. Read its `goal` and `safe_to_continue` fields before driving another period. A held goal returns `started: false`. |
+| `control_matter` | Supply `goal_id`, current `expected_revision` and `action`. Supply `text` for `hold`, `amend` or `cancel`. For `answer` also supply `question_id`, or for `wake` supply `event_id`, along with `text`. `resume` takes no extra fields. A stale revision requires reading the current state before retrying. |
+| `matter_report` | Supply `goal_id` to read the current revision, candidate and review state. A submitted answer includes the recommendation, cited passages, checked rules, `answer_proof` and its `answer_proof_sha256`. |
+| `verify_answer` | Encode the exported `answer_proof` as a JSON string in `answer_json`. Supply the independently retained `answer_proof_sha256` as `expected_answer_sha256` to check the answer's identity as well as its evidence. Read `status` for unresolved references. The rationale and recommendation remain professional judgments. |
+| `prepare_document` | Supply exact UTF-8 `document` text, its independently known whole-file `expected_sha256` and source `metadata`. Optionally send `byte_range: [start, end]` for a clause, with an exclusive end offset. The service returns a proposed client-evidence record. A curator controls admission to a new database. |
+| `compare_matter` | Available when the operator supplies `--compare-from EARLIER_GOAL` at startup. Send the later `goal_id` and exact consultant map text in `dependencies_json`. Spine checks both dated views and the original question before identifying findings affected by an amendment. |
+
+A human may hold the goal during a run and inspect the retained evidence.
+Use `spine goal accept ID REVISION CANDIDATE_ID` or the corresponding ACP
+control to sign off on a specific candidate. Keep a separate record of the
+reviewer's identity if the engagement requires it. [Human controls](GOALS.md) · [Source preparation and evidence tools](GROUNDED_REVIEW.md)
 
 ## Install and run
 
@@ -20,12 +64,15 @@ providing their own ACP/MCP tools, `spine setup --tools external` skips Docker.
 
 A matching source build uses
 `cargo build --locked --release --features acp,embedded-rag --bin spine` with Rust
-1.89 or newer. `--features host` builds the smaller host without ACP or embedded
-memory. The direct core executable reads environment settings; the installed
+1.89 or newer. The 0.3 build with `--features host` includes
+mandatory Markdown/SQLite memory retrieval. Add `acp` for editor integration.
+The direct core executable reads environment settings; the installed
 launcher additionally loads the private setup profile.
 
-Native tools need Docker and the pinned Rust/Python worker, prepared by setup.
-See [worker setup (private source)](https://github.com/noxstellar/spine/blob/93baea8d83068ce25472a83518b93045304b6d49/rust/containers/README.md). Actual native isolation controls cover
+The general-purpose native workspace tools need Docker and the pinned
+Rust/Python worker, prepared by setup. Offline matter lookups, proof verification
+and the read-only MCP server run in the Spine host.
+See [worker setup (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/containers/README.md). Actual native isolation controls cover
 macOS ARM with Colima and Linux ARM workers; passing CI on Linux does not publish
 a Linux package or qualify every Docker environment. External MCP/client tools
 have their own execution boundary. The following examples use the advanced
@@ -55,7 +102,7 @@ env -u SPINE_API_KEY spine /absolute/workspace /path/to/task.txt /path/to/report
 A `.json` task file is decoded as the SDK's `Task`; other filenames contain a
 plain goal. Modes are `direct`, `auto` and `recursive`. AUTO may choose direct
 work; recursive mode starts a coordinator. All model context comes from explicit
-task/state/context inputs. Unreleased 0.3 development reuses one HTTP connection
+task/state/context inputs. Spine 0.3 reuses one HTTP connection
 pool across fresh stateless adapters; published v0.2.1 creates a new client each
 step. New reports record `fresh_model_client_each_step: false`,
 `fresh_model_adapter_each_step: true` and `model_connection_pool: shared_per_invocation`.
@@ -381,7 +428,7 @@ though the host API key and provider-private reasoning fields are excluded. Do
 not expose them to workers. The selected workspace defines provider-visible data;
 the host does not detect arbitrary secrets embedded in source or task text.
 
-For unreleased [native adaptive goals](GOALS.md#adaptive-verification-03-development),
+For Spine 0.3 [native adaptive goals](GOALS.md#adaptive-verification-03-development),
 the private report includes `adaptive_review_dispatch` and
 `adaptive_review_validation`. The first binds review claims to owned period work;
 the second aggregates metadata-only reference checks, local content reads, bytes
@@ -401,7 +448,7 @@ for the current explicit recovery boundary. Default `repair` behavior is unchang
 
 ## Stop, recover and upgrade
 
-Unreleased 0.3 adds [optional diagnostic tracing](TRACING.md). Set `SPINE_TRACE=1`
+Spine 0.3 supports [optional diagnostic tracing](TRACING.md). Set `SPINE_TRACE=1`
 for compact metadata or `details` for bounded public content; review
 `REPORT.trace.jsonl` with `spine trace FILE [--html OUTPUT]`. Trace failures do
 not cancel work, and missing/truncated coverage is explicit. Existing recovery
@@ -666,3 +713,8 @@ profiles refuse before HTTP. State shows numerical reserves; old quarter labels
 are absent. This changes stage allocation within the same global limits and never
 refunds past reservations or authorizes resuming a closed failed benchmark. Runtime
 activation/version is reported, durable-profile-bound and checked by evaluation.
+
+For a large corpus, append repeated `--focus FACT_ID` to the evidence or matter
+MCP launch arguments. Each server uses the recorded dependencies of those
+operator-selected roots. A caller replaying a focused answer must use the same
+roots. [Working-set example](GROUNDED_REVIEW.md#review-selected-obligations-in-a-large-register)

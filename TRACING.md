@@ -1,18 +1,22 @@
-# Optional execution traces — unreleased 0.3
+# Execution traces in Spine 0.3
 
 > **Version scope:** This public copy preserves the guide’s release and development labels. Features marked unreleased are not available in an older installed binary. Private-source links require repository access.
 
-Use a compact trace to review how a run decomposed its task, which tools it
-called, what returned, and where it stopped. This is implemented in development
-source; the published v0.2.1 package does not include it.
+<a name="optional-execution-traces--unreleased-03"></a>
+<a name="optional-execution-traces-in-spine-03"></a>
 
-Tracing is **off by default**. It adds no model calls, dependencies, background
-service or network exporter. The viewer works offline without a configured
-provider, API key or worker.
+Use a compact trace to review how a run decomposed its task, which tools it
+called, what returned, and where it stopped. Recording and viewing these
+traces require Spine 0.3.
+
+Ordinary runs and non-matter goals default to tracing off. Matter goals
+record a compact trace so a consultant can inspect work in progress. Tracing
+adds no model calls, dependencies, background service or network exporter.
+The viewer works offline without a configured provider, API key or worker.
 
 ## Record and review
 
-With a development build and configured provider:
+To record a run with your configured provider:
 
 ```sh
 SPINE_TRACE=1 spine run /path/to/workspace 'Review the supplied research sources'
@@ -39,7 +43,7 @@ SPINE_TRACE=details spine run /path/to/workspace 'Review the supplied research s
 
 | Setting | Recorded content |
 | --- | --- |
-| Unset, `0` or `off` | No optional trace file or trace projection. |
+| Unset, `0` or `off` | Tracing is off for ordinary runs and non-matter goals. Matter goals record the `summary` events below. |
 | `1` or `summary` | Task IDs and parent relationships, delegation, candidate IDs and consumer dispositions, charged tool names, observed result/error flags, steering revisions, public-message lengths, work counters, step durations, request usage and stop status. No prompt, tool argument/result, message or error-text content. |
 | `details` | Summary plus bounded previews of goals, requirements, tool arguments/results, public messages, decision errors and child/root returns. |
 
@@ -126,6 +130,6 @@ detect arbitrary secrets embedded in prose or source**. Treat detailed traces
 like task data. The recorder never reads raw provider bodies, headers or private
 reasoning. No tracing mode exposes these files as model tools.
 
-See [the local verification record (private source)](https://github.com/noxstellar/spine/blob/93baea8d83068ce25472a83518b93045304b6d49/rust/proofs/2026-11-16-execution-tracing/README.md)
+See [the local verification record (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-16-execution-tracing/README.md)
 for checks and scope. These diagnostics help investigate behavior; they do not
 by themselves establish improved model quality or peer parity.

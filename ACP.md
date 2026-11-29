@@ -2,43 +2,75 @@
 
 > **Version scope:** This public copy preserves the guide’s release and development labels. Features marked unreleased are not available in an older installed binary. Private-source links require repository access.
 
+Use ACP to put Spine's grounded advice, evidence replay and human review
+controls into an editor or another application. Start an advisory matter
+with a decision question in the CLI, then open that workspace in ACP.
+[Ask for advice](GROUNDED_REVIEW.md#ask-for-advice)
+
+In the v0.3 development workflow a reviewer can inspect
+a matter, hold a nested investigation and resume after a correction. A
+scripted installed-client test exercised these controls during a child's
+in-flight return. The separate stdio MCP server lets agents read or verify
+evidence and rule results for one pinned database, scope and pair of dates.
+[Grounded review and MCP](GROUNDED_REVIEW.md) · [Consultant controls](REGTECH.md#the-consultant-can-step-in-throughout-a-review)
+
 Spine v0.2.1 implements stable **Agent Client Protocol (ACP) v1** over
 stdin/stdout. It uses the official Rust SDK pinned to `5.3.0` and the same
 execution core, provider budgets, task policies and MCP adapters as the CLI.
 The published package includes ACP and embedded project memory. Protocol and
 lifecycle controls, together with the separate two-task AUTO qualification, are
-recorded in [the integration release proof (private source)](https://github.com/noxstellar/spine/blob/93baea8d83068ce25472a83518b93045304b6d49/rust/proofs/2026-11-15-v0.2-integration/README.md).
+recorded in [the integration release proof (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-15-v0.2-integration/README.md).
 Those two AUTO coding passes do not establish matched AUTO parity or broad reliability.
-The separately frozen [general-purpose study (private source)](https://github.com/noxstellar/spine/blob/93baea8d83068ce25472a83518b93045304b6d49/rust/proofs/2026-11-15-general-tasks/README.md)
+The separately frozen [general-purpose study (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-15-general-tasks/README.md)
 adds research/operations CLI evidence with explicit benchmark limits; it is not a
 paid ACP trial.
 
-Development toward 0.3 is tracked in [the next release plan (private source)](https://github.com/noxstellar/spine/blob/93baea8d83068ce25472a83518b93045304b6d49/rust/NEXT_RELEASE_PLAN.md).
-The unreleased source now preserves a genuine model-declared root blocker as
+The [0.3 release plan (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/NEXT_RELEASE_PLAN.md) records qualification results.
+The 0.3 host preserves a genuine model-declared root blocker as
 `root_blocker: {task_id, reason}` in the private execution report and as bounded
 text in the ACP final answer. That answer survives session reload and appears in
 later-turn history. It is explicitly model-authored and does not grant permission
 to resume. Cancellation/quota stop reasons and uncertain-effect fences retain
 precedence. That blocker alone is not a typed question/answer API. The separate
-unreleased [durable goal extension](GOALS.md#acp-integration) adds explicit
+[Spine 0.3 durable goal extension](GOALS.md#acp-integration) adds explicit
 questions, event waits, optional shared lifetime limits, explicit completion
-acceptance and continuous session supervision; it is
-under qualification. The published v0.2.1 binary retains its earlier generic
-safe-failure message and does not advertise the goal extension.
+acceptance and continuous session supervision. The v0.2.1 binary retains its
+earlier generic safe-failure message and does not advertise the goal extension.
 
-The unreleased host also accepts `SPINE_TRACE=1` or `details` in its environment
+For a trusted operator's review, a client can call `_spine/goal` with
+`op: "hold"`, `goalId`, `expectedRevision` and `reason`. The call works from
+another session bound to the same workspace while a prompt is pending. Use
+`show` to inspect the current revision, hold, active period and status. An
+active period can still settle after the hold request. A quiescent hold admits
+no new period. Use `amend` to correct the goal, then `resume` with the latest
+revision to release the hold. Final acceptance and reconciliation of uncertain
+effects retain their separate controls. [Wire fields, hold phases and operator guide](GOALS.md#hold-a-recursive-review)
+
+The 0.3 host also accepts `SPINE_TRACE=1` or `details` in its environment
 for [optional local execution traces](TRACING.md). Each invocation writes beside
 its private report; `spine trace` reviews the graph and timeline offline without
 adding protocol messages to stdout.
 
 Experimental `SPINE_RETURN_VERIFICATION=consumer` and `adaptive` also support
-native durable goals attached through `_spine/goal`. This profile requires
-built-in native tools, no custom `SPINE_TOOL_SERVER`, no external MCP servers,
-and the concrete ACP session client. Configured client file/terminal capabilities
-can be enabled; their complete catalog is bound to the retained execution. This
-does not enable assessed execution for ordinary unattached ACP turns or arbitrary
-trait-supplied providers. The stored goal must use `require_acceptance`; an explicit root tool
-scope must include both `goal_history` and `session.history`.
+attached assessed durable goals through `_spine/goal` in Spine 0.3. The default
+is `off`. The profile
+requires built-in native tools, no custom `SPINE_TOOL_SERVER`, the concrete ACP
+session client, `require_acceptance`, owned session history, and an explicit root
+scope containing both `goal_history` and `session.history`.
+
+The historical attached lifecycle profile exercised concrete client-supplied
+stdio and loopback Streamable HTTP MCP servers when the root scope explicitly
+contained **every name in the complete discovered external catalog**. The current
+Unix assessed attached-goal guardian path is intentionally narrower: it accepts
+no MCP descriptor or one local stdio descriptor. HTTP and multiple descriptors
+reject rather than being presented as guardian-protected. Configured client
+file/terminal capabilities remain existing behavior, but they are outside this
+guardian qualification. Generic, unassessed attached, and unattached ACP MCP
+handling retain broader direct stdio/HTTP surfaces, but do not inherit the
+guardian hard-kill or dispatch-fence claims. This does not enable assessed execution for arbitrary
+trait-supplied or injected providers, custom native servers, SSE, or
+server-selected scope expansion. Non-Unix behavior is outside the guardian
+qualification.
 
 Client read/write/terminal actions use the existing exact permission and cleanup
 paths. Their returned data has no inspection authority: native adaptive evidence
@@ -59,16 +91,61 @@ view. New authoritative corrections and answered questions belong to the goal's
 input history, retrievable through `goal_history`. Session history is context
 data; its tool name or contents cannot confer an evidence-inspection grant.
 
-A changed or missing prefix, different session, changed client capability/catalog, added
-external server, or missing required history tool rejects before a prompt is
-accepted as a goal correction or a new work period is reserved. Migrating a
-retained execution requires an explicit eligible `goal rebase`, preserving
-spend and review consumption. Rebase does not grant new tool permissions or authorize external providers. See [the exact rebase restrictions](GOALS.md#explicitly-supersede-a-retained-execution-03-development).
+A changed or missing prefix, different session, changed client capability/catalog,
+changed external configuration or discovered external catalog, or missing required
+history tool rejects retained work. The external profile binds SHA-256 equality
+digests of the supplied configuration and the complete discovered catalog. Raw
+commands, environment values and HTTP headers are not serialized into retained
+history or diagnostics; a digest identifies a configuration, it is not a secret
+vault. Configuration drift rejects before provider startup, correction acceptance
+or model work. Catalog drift is detected after fresh discovery, then rejects before
+correction/model work. Migrating a retained execution requires an explicit
+eligible `goal rebase`, preserving spend and review consumption; it cannot broaden
+scope, refund spending or skip external configuration/catalog admission.
+See [the exact rebase restrictions](GOALS.md#explicitly-supersede-a-retained-execution-03-development).
 
-The [concrete-client ACP lifecycle control (private source)](https://github.com/noxstellar/spine/blob/93baea8d83068ce25472a83518b93045304b6d49/rust/proofs/2026-11-17-acp-client-adaptive/README.md)
-qualifies this profile with scripted local responses, actual file actions and
-a bounded terminal child. No real-model efficacy or
-editor GUI coverage follows from that check.
+External results remain ordinary context. Their name, annotation, output or a
+server-written file cannot create native inspection/evidence authority, semantic
+support, or acceptance. Literal configured stdio environment values and HTTP
+header values are withheld from the catalog and tool output, but this is not a
+general transformed-secret detector.
+
+Connections close at completed periods, question/wait boundaries, refusals,
+cancellation and errors; a later period reconnects from live configuration and
+revalidates the retained binding. The historical deterministic lifecycle control
+verified bounded stdio process-root/group reaping and Streamable-HTTP session
+`DELETE` cleanup. It did not treat a stdio EOF observation or an exactly-once
+external side effect as the cleanup contract.
+
+The historical [external assessed ACP lifecycle proof (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-external-adaptive/README.md)
+binds its former narrow exception to scripted local responses, one stdio and one
+loopback HTTP external call, catalog/configuration drift refusals, and cleanup.
+It records no real model generation, public-network MCP, Linux, editor-GUI,
+default-policy, efficacy or production-readiness claim. The current
+[external-child guardian proof (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-external-child-guardian/README.md)
+qualifies only one local Darwin/Unix stdio child after discovery and before
+`tools/call`: the controller observes the guardian and exact child group absent
+after ACP hard kill, while a fresh load remains fenced. That predecessor is not
+a durable closure receipt, actual `EPIPE`, or generic dispatch/reply/persistence
+coverage. The later [guarded external-dispatch fence (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-18-acp-external-dispatch-fence/README.md)
+qualifies one D-to-A crash window in that guarded local-stdio path: durable intent
+precedes one `tools/call`, its controlled effect is observed without a reply, and
+fresh recovery fences the active reservation as `needs_attention` without replay.
+An exact first-publication collision produces zero `tools/call` events before
+transport. It still does not qualify observed reply-to-persistence or
+persistence-to-closure behavior, exactly-once/reconciliation, HTTP/multi-server
+or escaped-child topology, Linux, generic supervision, production readiness, or
+a release. The earlier [concrete-client ACP control (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-client-adaptive/README.md)
+retains its own narrower historical scope.
+
+The later [uncertain external-effect fence (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-uncertain-effect/README.md)
+exercises one already admitted local stdio tool whose effect is durably observed
+but whose reply is deliberately lost. Cancellation leaves the attached goal
+`needs_attention` with its reservation and exact unsettled call, while reload
+retains the active turn and rejects a new prompt before provider or MCP replay.
+It is a conservative cancellation/reload fence, not an exactly-once,
+reconciliation, crash-recovery, HTTP, generic-provider, Linux or production
+qualification.
 
 ## Start the agent
 
@@ -77,7 +154,7 @@ Configure the installed launcher once, then let the editor or application spawn
 `SPINE_API_KEY`; keep them out of arguments and workspace files.
 
 ```sh
-# Native coding tools: requires Docker and prepares the pinned worker.
+# Default native tools use Docker. Setup prepares the pinned worker.
 spine setup --provider ollama --model qwen3:8b
 spine acp
 
@@ -93,7 +170,7 @@ or `1` overrides that choice for a process. Setup makes no model calls. The
 launcher also supports OpenRouter and custom OpenAI-compatible endpoints; the
 native Anthropic API is not implemented.
 
-For a source build, enable `acp` and optionally `embedded-rag`:
+For a source build, enable `acp`. The 0.3 host includes project memory:
 
 ```sh
 cd rust
@@ -122,11 +199,19 @@ and [session specification](https://agentclientprotocol.com/protocol/v1/session-
 | `initialize` | Negotiates v1; advertises session loading/closing, embedded context and HTTP MCP. Images, audio and SSE are unsupported. |
 | `session/new` | Creates a private session for an existing absolute `cwd`; defaults to `auto`. Accepts client MCP descriptors. |
 | `session/load` | Acquires the saved session, validates the same canonical workspace, replays public history before responding, and accepts fresh MCP descriptors. |
-| `session/prompt` | Runs one bounded ordinary turn and returns its actual stop reason after cleanup and final updates. Unreleased attached goals supervise successive periods and waits until accepted/cancelled. |
+| `session/prompt` | Runs one bounded ordinary turn and returns its actual stop reason after cleanup and final updates. In 0.3, attached goals supervise successive periods and waits until accepted/cancelled. |
 | `session/cancel` | Cancels the active turn without replaying or refunding charged work. |
 | `session/set_mode` | Selects `auto`, `direct` or `recursive` while idle. Cancel an active turn before changing mode. |
 | `session/close` | Cancels active work, waits for bounded cleanup and releases session ownership. |
 | `session/update` | Agent notifications carry public assistant text and tool states/results. Tool IDs remain unique across turns. |
+
+In the 0.3 host, loading a session with an incomplete prior turn
+returns `_meta["com.spine.recovery"]`. The object includes `status` set to
+`needs_attention`, `reason` set to `incomplete_prior_turn`, the saved `turnId`,
+the attached `goalId` (or null), and an operator message. Clients can display
+the message immediately on reconnect. Inspect the retained turn and verify
+possible tool effects before repeating work. Use the goal's `show` operation
+to read its own authoritative status.
 
 A session already loaded by this connection must be closed before loading it
 again. Another process cannot load it while its ownership lock is held.
@@ -145,6 +230,66 @@ require a separate classifier model. `direct` disables delegation;
 depth, task, time and provider-request limits. Each new prompt is a new turn;
 loading a session does not silently resume a failed execution checkpoint.
 
+## Read and verify matter evidence
+
+In the 0.3 development build, check
+`agentCapabilities._meta["com.spine.evidence"]` in the `initialize` response.
+It advertises `method`, `version` and `operations`. Version 1 lets an
+application search the matter's sources, inspect its advisory report and replay
+the evidence for an answer. These reads use the same verification code as the
+CLI and make zero model requests.
+
+Start the matter with `spine matter start` and keep its goal ID. Open or load
+an ACP session in that matter's workspace. An attached session can read only
+its attached goal. An unattached session can read a matter in its exact
+workspace using the goal ID. Every call authenticates the saved selection
+against the goal's receipt, which pins the corpus, subject, jurisdiction,
+effective date and knowledge cutoff. The client supplies identifiers for that
+session and goal. Source paths and date overrides are rejected.
+[Start a matter](GROUNDED_REVIEW.md#ask-for-advice)
+
+For example, an application can check a recorded rule in the bundled
+metrology example using its rule ID.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "_spine/evidence",
+  "params": {
+    "sessionId": "SESSION_ID_FROM_NEW_OR_LOAD",
+    "goalId": "GOAL_ID_FROM_MATTER_START",
+    "operation": {"op": "check_rule", "ruleId": "minute-check"}
+  }
+}
+```
+
+Read the host document from the JSON-RPC response at `result.result`.
+
+| `operation.op` | Other operation fields | Host result |
+| --- | --- | --- |
+| `search` | `query`, optional `limit` from 1 to 32 (default 8), optional `rankingJson` from a retriever bound to the same query and source view | Matching records with citations from the selected sources. |
+| `read_proof` | None | The entire authenticated source selection with its records, dates and digests. |
+| `check_rule` | `ruleId` | Replay of an encoded calculation with its authority, inputs and outcome. |
+| `trace` | `rootFactId` | Bounded recursive trace of recorded references from that authority, with exact passages and any unresolved dependencies. |
+| `verify_proof` | `proofJson`, optionally one of `ruleId` or `rootFactId` | Replays the supplied source selection, rule receipt or reference trace. Omit both selectors for a source selection. |
+| `report` | None | The matter's decision question, source statements, provisional findings and operator review state. A saved submission adds `answer_proof` and `answer_proof_sha256`. |
+| `verify_answer` | `proofJson`, optional `expectedSha256` | Replays an answer package for this matter's decision question, including its citations, recorded dependencies and calculations. |
+
+For either verification operation, `proofJson` is a **string containing the
+submitted JSON**. Pass the original proof text when available so the verifier
+can detect duplicate keys. To check the identity of an answer received from
+another party, supply a digest obtained from a trusted source in
+`expectedSha256`. Read the returned `status` even when replay succeeds.
+`needs_review` flags unresolved support and `judgment_verified` stays
+`false`. The consultant assesses the advice and coverage of the law.
+
+The ACP transport accepts one frame of up to 1 MiB including its newline.
+An oversized evidence response returns a JSON-RPC error. The application
+can request fewer search hits or export the full proof with the matter CLI.
+Use the separate `_spine/goal` controls to hold work, correct the objective
+or confirm acceptance. [Human intervention](GOALS.md#hold-a-recursive-review)
+
 ## Steering an active turn
 
 The `initialize` response advertises the `_spine/steer` extension in
@@ -162,12 +307,13 @@ The `initialize` response advertises the `_spine/steer` extension in
 }
 ```
 
-The response is `{"accepted":true}` when queued. The existing runtime applies
-updates at safe decision boundaries and reports applied revisions as public
-progress. The exact accepted text is durably stored as public user content
-before it is queued, so load replay and later turns retain the correction even
-if the current turn finishes before applying it. Acceptance does not mean an in-progress external effect can be
-undone. A turn accepts at most 64 messages and 64 KiB of steering text, with
+For an ordinary prompt, `{"accepted":true}` means the running turn has stored the
+exact correction in its public journal and admitted it to the runtime inbox.
+The runtime applies it at a safe decision boundary and reports the applied revision.
+If normal completion wins the race, the extension rejects the correction before
+writing a user entry. An accepted correction remains in session history if the
+turn is cancelled before its next decision. An in-progress external effect can
+still finish. A turn accepts at most 64 messages and 64 KiB of steering text, with
 16 KiB per message. Empty messages, inactive sessions and full queues are
 rejected. A concurrent ordinary `session/prompt` is rejected as busy; clients
 must use this advertised extension for in-flight steering or cancel and submit
@@ -215,6 +361,12 @@ accepted. Names must be unique, 1–64 ASCII letters, digits, `_` or `-`.
 Stdio commands must be absolute and run directly, without an added shell, in
 the session workspace. They receive the supplied environment plus a small
 process-runtime allowlist; they do not inherit Spine's provider keys.
+
+These descriptor limits describe generic, unassessed attached, and unattached
+direct ACP MCP handling. The current Unix assessed attached-goal guardian gate is
+stricter: zero or one local stdio server only, with HTTP and multiple descriptors
+rejected; it is the only path covered by the external-child hard-kill and
+dispatch-fence controls.
 
 MCP server startup is client configuration, not a model-selected command.
 Client-supplied stdio servers execute under the host account. Their own tools
@@ -284,7 +436,10 @@ Project memory is separate: `spine memory init PROJECT` creates Markdown memory
 under `.spine/memory/`. `spine memory refresh PROJECT` rebuilds its disposable
 SQLite FTS index in `.spine/cache/`; `spine memory search PROJECT QUERY` searches
 without a provider. With the `embedded-rag` feature and an initialized memory
-directory, the host can retrieve that memory into workspace context. Session
+directory, the v0.2.1 host can retrieve that memory into workspace context.
+In Spine 0.3 every ACP model request carries all current project notes
+after the host cross-checks their contents with SQLite. This includes resumed
+goals and independent reviews. A new workspace starts with an empty store. Session
 transcripts are not automatically copied into project memory. RAG supplied by
 an external system can instead stay entirely behind that system's MCP tools.
 
@@ -312,3 +467,7 @@ The pinned SDK is documented at
 with source in the [official Rust SDK repository](https://github.com/agentclientprotocol/rust-sdk).
 The frontend follows the official [stdio transport](https://agentclientprotocol.com/protocol/v1/transports)
 and [content formats](https://agentclientprotocol.com/protocol/v1/content).
+
+For a matter created with CLI or MCP focus roots, evidence operations use that
+exact saved working set. Its proof identifies the full dated source digest, the
+selected roots and excluded record count.
