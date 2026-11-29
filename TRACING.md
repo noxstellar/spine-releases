@@ -90,7 +90,7 @@ the child stays `awaiting review`. The tool result does not change that label or
 create a verified-completion receipt. Only a later typed assessment settles the
 candidate; inspection, repair and acceptance remain distinct steps.
 
-With opt-in [native adaptive verification](GOALS.md#adaptive-verification-03-development),
+With opt-in [native adaptive verification](GOALS.md#adaptive-verification),
 `independent_review` records bind task, candidate and review IDs. The graph can
 show `awaiting independent review`, `model-supported`, `prior model support reused`,
 `repair requested` or `awaiting input`. These are typed fallible-review states;
@@ -130,6 +130,6 @@ detect arbitrary secrets embedded in prose or source**. Treat detailed traces
 like task data. The recorder never reads raw provider bodies, headers or private
 reasoning. No tracing mode exposes these files as model tools.
 
-See [the local verification record (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-16-execution-tracing/README.md)
+See [the local verification record (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-16-execution-tracing/README.md)
 for checks and scope. These diagnostics help investigate behavior; they do not
 by themselves establish improved model quality or peer parity.

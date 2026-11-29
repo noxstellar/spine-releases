@@ -4,12 +4,14 @@
 
 Spine explored this read-only software release review workflow before the
 28 November 2026 pivot to **RegTech compliance consulting**. The following
-example documents that earlier experiment. The current specialization and
-qualification criteria are in the [RegTech guide](REGTECH.md) and
-[release plan (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/NEXT_RELEASE_PLAN.md). Local Qwen3 8B delivered zero reviews
+example documents that earlier experiment. Stable v0.3.0 specializes in
+regulatory advice and document assessment. Its qualification covers replay
+of dated source citations and encoded rules. [Regulatory workflow](GROUNDED_REVIEW.md) · [Release qualification (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-29-v0.3.0/README.md)
+
+Local Qwen3 8B delivered zero reviews
 on Pandoc and Ruff and zero in the separate bat and jq trial.
-[Pandoc and Ruff (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-28-specialist-public-auto/README.md)
-· [bat and jq (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-28-specialist-workspace-review/README.md)
+[Pandoc and Ruff (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-28-specialist-public-auto/README.md)
+· [bat and jq (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-28-specialist-workspace-review/README.md)
 
 ## When to use it
 
@@ -117,7 +119,7 @@ inputs and local tool history. It returns its answer and source references.
 The parent can inspect the originals and reconcile conflicts across children.
 The saved task stack lets this continue after a clean checkpoint. Children
 currently run sequentially and share the run budget. Smaller working contexts
-can still cost more tokens across the whole review. [Execution model (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/README.md)
+can still cost more tokens across the whole review. [Execution model (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/README.md)
 
 In a measured operations task, Spine AUTO performed a child review against the
 original records and passed. Spine DIRECT produced correct files and claimed a
@@ -125,6 +127,6 @@ review its trace did not contain. AUTO spent 16 requests to DIRECT's 10. In a
 separate test, a local reviewer distinguished a lift booking time from the
 later time movers could actually use it. These results motivated the historical
 software-release study. Its outcomes and the later change in product direction
-are recorded separately. [Operations study (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-15-general-tasks/README.md)
-· [Reviewer test (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-21-reviewer-pair/README.md)
-· [RegTech evaluation (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/evaluation/NEXT_VERSION_PLAN.md)
+are recorded separately. [Operations study (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-15-general-tasks/README.md)
+· [Reviewer test (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-21-reviewer-pair/README.md)
+· [RegTech evaluation (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/evaluation/NEXT_VERSION_PLAN.md)

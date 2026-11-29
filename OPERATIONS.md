@@ -6,13 +6,13 @@ Use `spine --version` to check which settings apply to your installation.
 [Latest stable release](https://github.com/noxstellar/spine-releases/releases/latest) · [Installer and provider setup](README.md) · [ACP integration guide](ACP.md)
 This advanced reference also describes optional and historical execution profiles;
 their availability does not imply new task-competence qualification. Current
-results and limits are recorded in [STATUS.md (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/STATUS.md) and the
-[version history (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/CHANGELOG.md).
+results and limits are recorded in [STATUS.md (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/STATUS.md) and the
+[version history (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/CHANGELOG.md).
 
 For a v0.3 advisory or review matter, keep the original sources and database under
 the curator's control. Retain its SHA-256 from trusted intake. Bind each
 review to its subject, governing context, effective date and knowledge
-cutoff. The development CLI prepares an isolated workspace containing the
+cutoff. The CLI prepares an isolated workspace containing the
 selected passages. Store exported proofs outside that workspace and replay
 them against the trusted database. For an external agent, launch one stdio
 MCP server with the same database digest and four scope arguments. A change
@@ -69,10 +69,11 @@ mandatory Markdown/SQLite memory retrieval. Add `acp` for editor integration.
 The direct core executable reads environment settings; the installed
 launcher additionally loads the private setup profile.
 
-The general-purpose native workspace tools need Docker and the pinned
-Rust/Python worker, prepared by setup. Offline matter lookups, proof verification
-and the read-only MCP server run in the Spine host.
-See [worker setup (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/containers/README.md). Actual native isolation controls cover
+The default native workspace tools run in Docker using the pinned Rust/Python
+worker prepared by setup. A trusted deployment can explicitly select the local
+tool host to run tools under its own account. Offline matter lookups, proof
+verification and the read-only MCP server run in the Spine host.
+See [worker setup (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/containers/README.md). Actual native isolation controls cover
 macOS ARM with Colima and Linux ARM workers; passing CI on Linux does not publish
 a Linux package or qualify every Docker environment. External MCP/client tools
 have their own execution boundary. The following examples use the advanced
@@ -428,7 +429,7 @@ though the host API key and provider-private reasoning fields are excluded. Do
 not expose them to workers. The selected workspace defines provider-visible data;
 the host does not detect arbitrary secrets embedded in source or task text.
 
-For Spine 0.3 [native adaptive goals](GOALS.md#adaptive-verification-03-development),
+For Spine 0.3 [native adaptive goals](GOALS.md#adaptive-verification),
 the private report includes `adaptive_review_dispatch` and
 `adaptive_review_validation`. The first binds review claims to owned period work;
 the second aggregates metadata-only reference checks, local content reads, bytes
@@ -443,7 +444,7 @@ The experimental `SPINE_PROVIDER_FAILURE_MODE=suspend` setting adds a typed
 status identifies a failed service response; it does not diagnose the underlying
 provider problem. Requests and any reported usage stay charged, and absent usage
 stays unknown. Safely closed consumer/adaptive goals retain their unfinished
-state with provider-specific attention. See [provider failures](GOALS.md#provider-failures-03-development)
+state with provider-specific attention. See [provider failures](GOALS.md#provider-failures)
 for the current explicit recovery boundary. Default `repair` behavior is unchanged.
 
 ## Stop, recover and upgrade

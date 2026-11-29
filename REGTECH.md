@@ -14,17 +14,17 @@ rule results can be replayed. The consultant assesses the AI's interpretation,
 checks its citations and signs off on the reviewed candidate.
 [Cross-domain workflow and proof format](GROUNDED_REVIEW.md)
 
-**Version requirements.** v0.2.1 supplies the underlying recursive harness.
-The v0.3 workflow adds durable review holds, a two-date SQLite lookup and a
+**Version requirements.** The regulatory workflow requires Spine v0.3.0.
+It includes durable review holds, a bitemporal SQLite lookup and a
 consultant report that reproduces the selected source passages. In installed
 tests, a second terminal and an ACP client each held a running review after a
 child had read an eligible source, while its return request was in flight. The
 hold survived restart. The CLI recorded acceptance of the corrected candidate.
 The amendment command traces affected findings through the consultant's
-declared dependencies. Qualify v0.3 with automated cases across regulatory
-domains. After release, assess advice on unfamiliar engagements with independent
-professional reviewers.
-[Release plan (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/NEXT_RELEASE_PLAN.md) · [Evaluation plan (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/evaluation/NEXT_VERSION_PLAN.md)
+declared dependencies. The released CLI passed automated cases in law,
+measurement, procurement and contractual notice. Independent professional
+assessment of advice on unfamiliar engagements remains open.
+[Release qualification (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-29-v0.3.0/README.md) · [Evaluation plan (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/evaluation/NEXT_VERSION_PLAN.md)
 
 ## One engagement
 
@@ -289,7 +289,7 @@ to an isolated, eligible matter snapshot before that lookup. This applies to
 notes, cached passages, child tasks, reviewers and resumed periods. A later
 note or another client's data must never enter the model view for that
 engagement and cutoff. A failure to construct that view stops dispatch.
-[Current memory behavior (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/HARNESS.md#use-during-execution)
+[Current memory behavior (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/HARNESS.md#use-during-execution)
 
 ## Why use a recursive harness here?
 
@@ -299,6 +299,6 @@ its cited versions under the same client scope and two dates. The parent checks
 the returned sources, revisits each affected obligation and records which
 findings survive. The reviewer can stop when each in-scope obligation has a
 supported finding or an explicit gap and the consultant has the evidence
-needed to decide. The [qualification plan (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/evaluation/NEXT_VERSION_PLAN.md)
+needed to decide. The [qualification plan (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/evaluation/NEXT_VERSION_PLAN.md)
 sets out how to measure factual replay, unsupported conclusions, missed
 obligations and effort per accepted review.

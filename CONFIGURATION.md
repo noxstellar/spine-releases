@@ -24,7 +24,7 @@ tools work offline. For an application with interactive review, launch
 - [Provider setup and saved settings](#provider-setup-and-saved-settings)
 - [Effort, context and execution limits](#effort-context-and-execution-limits)
 - [All runtime environment settings](#all-runtime-environment-settings)
-- [Durable goals: optional overall limits](#durable-goals-optional-overall-limits-03-development)
+- [Durable goals: optional overall limits](#durable-goals-optional-overall-limits)
 - [ACP, MCP, sessions and memory](#acp-mcp-sessions-and-memory)
 - [Installer settings and storage](#installer-settings-and-storage)
 - [Examples](#examples)
@@ -159,7 +159,7 @@ their 2,048-token output limit without a tool call. All 17 used the default
 profile. The stock Qwen3 8B template on this Ollama version also rendered two
 workspace function declarations as invalid JSON in a separate rendering check.
 Changing the reasoning effort controls thinking. Tool rendering depends on the
-installed template. [Measured requests and provider mapping (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-18-local-six-8b/provider-profile.md) · [Tool rendering on this profile (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-18-local-three-client-render/README.md)
+installed template. [Measured requests and provider mapping (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-18-local-six-8b/provider-profile.md) · [Tool rendering on this profile (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-18-local-three-client-render/README.md)
 
 Effort can affect response time and output-token use. Output reservations and
 all run/period limits still apply. Sampling controls are independent: unset
@@ -189,7 +189,7 @@ context; it is not a guarantee of better answers.
 
 ### Ordinary runs and ACP turns
 
-These v0.2.1 defaults apply to an installed `spine run`, a four-argument standalone
+These v0.3.0 defaults apply to an installed `spine run`, a four-argument standalone
 invocation and an ordinary ACP prompt turn:
 
 | Allowance | Default | Scope |
@@ -332,7 +332,7 @@ Published studies qualify exact configurations, not every policy combination.
 | --- | --- | --- |
 | `SPINE_AUTO_WORKFLOW` | `agent` | AUTO policy. Other values: `adaptive`, `producer_handoff`, `implementation_review_handoff`, `test_first_handoff`, `staged_handoff`, `implementation_test_handoff`, `obligation_test_handoff`, `evidenced_test_handoff`, `direct_test_handoff`. Other modes keep their own policy. |
 | `SPINE_VERIFICATION_POLICY` | Unset | JSON `{ "id": "…", "checks": [{"name":"…","arguments":{}}], "effect_tools": ["…"] }`. Exact caller-owned ToolCalls define observed checks; no semantic correctness oracle. Native tools required. |
-| `SPINE_RETURN_VERIFICATION` | `off` | **0.3, experimental.** `checks` evaluates declared artifact predicates on native DIRECT goal completions. `consumer` holds recursive child results for parent inspection, repair, questions and acceptance as input. `adaptive` also supports a separate reviewer for uncovered completions. Select `auto` at native durable-goal creation to check predicates before reviewing uncovered work and require the owner's final decision for partial coverage. All modes charge the existing allowance. [Checks-only goal setup](GOALS.md#checks-only-verification-03-development) |
+| `SPINE_RETURN_VERIFICATION` | `off` | **0.3, experimental.** `checks` evaluates declared artifact predicates on native DIRECT goal completions. `consumer` holds recursive child results for parent inspection, repair, questions and acceptance as input. `adaptive` also supports a separate reviewer for uncovered completions. Select `auto` at native durable-goal creation to check predicates before reviewing uncovered work and require the owner's final decision for partial coverage. All modes charge the existing allowance. [Checks-only goal setup](GOALS.md#checks-only-verification) |
 | `SPINE_REVIEW_MAX_OUTPUT_TOKENS` | `1024` | **0.3:** integer `1`–`2048`, for adaptive independent-review responses. The actual cap is the smaller of this setting and the selected role model’s output cap; ordinary account limits still apply. |
 | `SPINE_PUBLIC_CHECK_SET` | Unset | JSON with optional `preparation` ToolCalls and `author_preparation` check indices; check calls come from the verification policy. Exposes the configured aggregate action. |
 | `SPINE_CALLER_RESERVE` | Applicable default: tools `min(max_tools/3,8)`, decisions `min(max_steps/4,6)` | JSON with exactly integer `tools` and `decisions`; supported by AUTO adaptive/producer/implementation-review policies. Explicit reserve must leave producer capacity and fund checks plus delivery. |
@@ -366,13 +366,13 @@ policies; historical staged policies and the native public-record envelope are
 not supported. When public work records are enabled, use their `assistant_text`
 transport. Native Chat Completions, structured decisions and Responses retain
 their existing provider requirements. This first consumer mode does not add an
-independent root reviewer. The [adaptive default (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/VERIFICATION_DESIGN.md) still
+independent root reviewer. The [adaptive default (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/VERIFICATION_DESIGN.md) still
 requires efficacy, overhead and durable-state qualification.
 
-The development SDK separately exposes `RootReviewConfig` and `step_reviewed`
+The Rust SDK also exposes `RootReviewConfig` and `step_reviewed`
 with an explicit trusted evidence policy. Its configured output ceiling is
 1–2,048 tokens. It preserves review attempts and typed final audit records; see
-the [SDK controls and limits (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-independent-root-review/README.md).
+the [SDK controls and limits (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-independent-root-review/README.md).
 This low-level SDK interface is distinct from the native adaptive goal mode below.
 The native durable-goal CLI records an explicit `auto` selection when creating
 a goal. A fully covered DIRECT goal can use the existing predicate checks
@@ -383,7 +383,7 @@ The 0.3 consumer profile is `consumer_v3`. It retains the bounded questions
 (at most 8,192 UTF-8 bytes) introduced in `consumer_v2`. The runtime exposes a typed suspension and saves the unresolved child;
 repeated suspended steps consume no model, context or tool calls and no active
 execution time. An accepted answer is trusted steering, not permission to accept
-the old result. The [native durable profile (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-native-consumer-goals/README.md)
+the old result. The [native durable profile (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-native-consumer-goals/README.md)
 now preserves this behavior across work periods and supervisor restarts.
 Earlier `consumer_v1` and `consumer_v2` checkpoints retain their original executable/profile;
 changing the interface does not authorize resetting their accounting.
@@ -452,9 +452,11 @@ silently change a retained execution's profile. `SPINE_VERIFICATION_POLICY` and
 `SPINE_PUBLIC_CHECK_SET` remain unsupported for goals. Ordinary runs and existing
 external integrations retain their documented modes. The narrow attached-ACP
 exception is separately documented below; it does not broaden CLI/standalone
-admission. See [goal examples](GOALS.md#consumer-verification-03-development).
+admission. See [goal examples](GOALS.md#consumer-verification).
 
-### Native adaptive verification (0.3 development)
+<a name="native-adaptive-verification-03-development"></a>
+
+### Native adaptive verification
 
 `SPINE_RETURN_VERIFICATION=adaptive` is an experimental native durable-goal
 profile for macOS/Linux builds of Spine 0.3. **The default is `off`.** Efficacy
@@ -490,7 +492,7 @@ sources and deliverables; place prose and hashes in `summary`. After final tool
 activity, inspect every declared file with `workspace.inspect_artifact`, preferably
 in one inspection-only batch. The host reports malformed references separately
 from missing or stale receipts. Metadata-only reference checks grant no content
-read, inspection receipt or extra allowance. See the [example](GOALS.md#adaptive-verification-03-development).
+read, inspection receipt or extra allowance. See the [example](GOALS.md#adaptive-verification).
 
 The retained policy binds the actual sender’s API, endpoint, model, effort,
 role settings and caps. Changing them cannot silently reuse old review history or
@@ -498,9 +500,11 @@ buy a new attempt for unchanged work. Resume with the recorded profile; failures
 repairs and fresh work periods do not reset spent allowance. Evidence changes and
 accepted corrections require fresh validation. A supported judgment is a fallible
 model observation, not a machine check or final goal acceptance. See
-[the goal workflow](GOALS.md#adaptive-verification-03-development).
+[the goal workflow](GOALS.md#adaptive-verification).
 
-### Assessed ACP external providers (0.3 development)
+<a name="assessed-acp-external-providers-03-development"></a>
+
+### Assessed ACP external providers
 
 The current Unix assessed attached-goal guardian path admits no MCP descriptor or
 one concrete client-supplied **local stdio** MCP descriptor only with
@@ -522,7 +526,7 @@ group absent, while a fresh load and rejected prompt make no provider or MCP
 replay. This is not a durable closure receipt, actual `EPIPE` observation,
 dispatch/reply/persistence coverage, exactly-once/reconciliation, generic
 supervision, production-readiness, or release claim. See the
-[external-child guardian proof (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-external-child-guardian/README.md).
+[external-child guardian proof (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-acp-external-child-guardian/README.md).
 
 Retained executions bind the exact supplied external configuration and complete
 discovered catalog with SHA-256 equality digests, not raw commands,
@@ -533,15 +537,17 @@ configured environment/header values are withheld from catalog/output, but this
 is not a general transformed-secret detector. External output remains ordinary
 context: it cannot establish inspection evidence, review support or acceptance.
 
-The earlier [external ACP lifecycle proof (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-external-adaptive/README.md)
+The earlier [external ACP lifecycle proof (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-acp-external-adaptive/README.md)
 is a historical source-`ce79a81` control that exercised one stdio and one
 loopback HTTP connection, catalog/configuration drift refusal, stdio reaping and
 HTTP `DELETE`. It does not enlarge the current Unix guardian topology. Its
-later [uncertain-effect fence (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-uncertain-effect/README.md)
+later [uncertain-effect fence (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-acp-uncertain-effect/README.md)
 also remains a separate one-local-stdio cancellation/reload record, not automatic
 reconciliation or an exactly-once guarantee.
 
-## Durable goals: optional overall limits (0.3 development)
+<a name="durable-goals-optional-overall-limits-03-development"></a>
+
+## Durable goals: optional overall limits
 
 **Requires Spine 0.3.** The host supervisor owns the goal
 across bounded work periods and keeps pending questions/events durable. An
@@ -689,7 +695,7 @@ supervisor is still needed: a configuration flag cannot keep a machine powered
 on or revive a process after the operating system exits it.
 
 Explicit `goal rebase-plan` / `goal rebase` recovery for a settled unfinished
-execution or a verifiably closed active period is documented in [goals](GOALS.md#explicitly-supersede-a-retained-execution-03-development).
+execution or a verifiably closed active period is documented in [goals](GOALS.md#explicitly-supersede-a-retained-execution).
 The generated request binds the source hashes/size, current revision and input
 head. Its `max_state_bytes` allowance is explicit and local to that recovery;
 it changes no default state or lifetime limit. Closed active recovery additionally
@@ -698,7 +704,7 @@ live/uncertain work, legacy receipts and inode-changing imports reject. Reports
 and journals retain their fixed bounds. Supersession retains obligations,
 effects and spending as unfinished history, settles any previously uncommitted
 consumption once, and charges a new root normally. The native-only consumer
-profile now passes [integrated restart and recovery controls (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-native-consumer-goals/README.md).
+profile now passes [integrated restart and recovery controls (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-native-consumer-goals/README.md).
 
 ## ACP, MCP, sessions and memory
 
@@ -780,7 +786,7 @@ For a pinned installation, assign the variable to the shell running the installe
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/noxstellar/spine-releases/main/install.sh \
-  | SPINE_VERSION=0.2.1 sh
+  | SPINE_VERSION=0.3.0 sh
 ```
 
 The public installer currently targets Apple Silicon macOS. Runtime reports go
@@ -841,7 +847,9 @@ export SPINE_SNAPSHOT_TRANSPORT=state SPINE_REASONING_EFFORT=high
 SPINE_NATIVE_TOOLS=0 /absolute/path/to/spine acp
 ```
 
-### Optional trace review (0.3 development)
+<a name="optional-trace-review-03-development"></a>
+
+### Optional trace review
 
 ```sh
 SPINE_TRACE=summary spine run /absolute/workspace 'your task'

@@ -13,7 +13,7 @@ can inspect the evidence and control the goal from a compatible ACP client.
 Applications that only need a verified source or calculation can use the
 read-only MCP server. [Grounded review](GROUNDED_REVIEW.md) · [ACP controls](ACP.md)
 
-Public v0.2.1 includes ACP v1, session persistence, modes and client tools.
+Spine v0.3.0 includes ACP v1, session persistence, modes and client tools.
 The configurations below follow the clients' published documentation, checked
 on 16 November 2026. Spine's protocol has automated integration coverage; these
 specific editor GUIs have not yet been qualified end to end. Published binaries
@@ -107,7 +107,9 @@ remain shared with the CLI. Marketplace publication and GUI qualification are
 separate work from the currently supported protocol. The full wire contract is
 documented in [ACP integration](ACP.md).
 
-## Native assessed goals (0.3 development)
+<a name="native-assessed-goals-03-development"></a>
+
+## Native assessed goals
 
 The experimental native consumer/adaptive goal profile also supports the concrete
 ACP client's configured read/write/terminal capabilities. It binds the enabled

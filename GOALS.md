@@ -5,7 +5,7 @@
 <a name="durable-goals--unreleased-03-development"></a>
 
 The goal commands require Spine 0.3. Run `spine --version` to check your
-installation. [Release qualification (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/NEXT_RELEASE_PLAN.md) · [Configuration and defaults](CONFIGURATION.md)
+installation. [Release qualification (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/NEXT_RELEASE_PLAN.md) · [Configuration and defaults](CONFIGURATION.md)
 
 A goal records its objective and acceptance requirements **before any model
 work**, plus user corrections, retained reports and an optional lifetime budget.
@@ -85,7 +85,7 @@ spine goal cancel GOAL_ID REVISION 'The request has been withdrawn.'
 
 ### Hold a recursive review
 
-In the 0.3 development CLI, a consultant can inspect the goal or request a
+In the v0.3.0 CLI, a consultant can inspect the goal or request a
 review hold from another terminal while the supervisor is running. Matter
 goals record their task tree and tool timeline automatically. Use
 `SPINE_TRACE=1` for the same summary on an ordinary goal.
@@ -193,7 +193,9 @@ The creation record retains `native_goal_auto_v1`. A later native run can omit t
 
 At root completion the host checks declared predicates first. A failure requests repair. New authoritative input withdraws original-contract coverage. The predicate-only route stays on the DIRECT checks protocol and asks the owner to accept the new candidate after the declared checks pass. The adaptive route uses a bounded reviewer for uncovered work, then requests owner acceptance. Use `spine goal accept ID REVISION CANDIDATE_ID` after inspecting the result. The store reobserves the declared and cited artifacts at settlement and on owner acceptance. Changed bytes invalidate the candidate.
 
-## Checks-only verification (0.3 development)
+<a name="checks-only-verification-03-development"></a>
+
+## Checks-only verification
 
 For a fresh native CLI goal with `mode: "direct"` and
 `completion.mode: "require_acceptance"`, start the supervisor with:
@@ -213,7 +215,9 @@ coverage, review the remaining obligations and use `spine goal accept` on the
 exact candidate. The supervisor retains this mode across subsequent periods.
 The scope is native CLI root completions using built-in workspace tools.
 
-### Consumer verification (0.3 development)
+<a name="consumer-verification-03-development"></a>
+
+### Consumer verification
 
 With Spine 0.3, enable parent assessment and retained same-child repair:
 
@@ -234,12 +238,14 @@ Those are CLI/standalone restrictions. The separately bound, narrower attached
 ACP exception is described in [assessed durable goals through ACP](#assessed-durable-goals-through-acp);
 it does not broaden this path or admit arbitrary providers.
 
-The [actual CLI controls (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-native-consumer-goals/README.md) cover
+The [actual CLI controls (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-native-consumer-goals/README.md) cover
 restart, correction, inspection and explicit rebase. Parent assessment remains
 fallible model judgment. The separate adaptive mode below adds independent review;
 neither assessment nor review substitutes for final goal acceptance.
 
-### Adaptive verification (0.3 development)
+<a name="adaptive-verification-03-development"></a>
+
+### Adaptive verification
 
 With a native macOS/Linux build of Spine 0.3, enable independent review alongside
 parent assessment:
@@ -251,7 +257,7 @@ SPINE_NATIVE_TOOLS=1 SPINE_RETURN_VERIFICATION=adaptive \
 
 This opt-in profile has the same built-in-only,
 `require_acceptance` and `goal_history` restrictions described above. Keep the
-recorded model and tool profile when resuming. See [configuration and review costs](CONFIGURATION.md#native-adaptive-verification-03-development).
+recorded model and tool profile when resuming. See [configuration and review costs](CONFIGURATION.md#native-adaptive-verification).
 
 A parent may escalate a pending child to independent review, inspect the cited
 artifacts and repair that same child before consuming its result. Complete goal
@@ -287,17 +293,19 @@ A positive model judgment still leads to the goal’s configured acceptance chec
 or explicit `goal accept` decision. It cannot establish every natural-language
 requirement by itself. The default remains `off` pending efficacy evaluation.
 
-The [integrated native adaptive controls (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-native-adaptive-goals/README.md)
+The [integrated native adaptive controls (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-native-adaptive-goals/README.md)
 pass 1,062 default / 1,591 all-feature test invocations, strict Clippy and formatting.
 An actual CLI control uses 13 scripted requests and three file reads to exercise
 independent child review, same-child repair, root uncertainty, restart and short-answer
 resumption. This establishes lifecycle behavior, not live model repair efficacy.
-The later [evidence-contract correction (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-goal-evidence-contract/README.md)
+The later [evidence-contract correction (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-goal-evidence-contract/README.md)
 passes 1,069 default / 1,605 all-feature invocations and the same actual CLI
 control. Its motivating live trial produced correct artifacts but exhausted its
 cap before reviewed completion; that failed result is retained.
 
-### Provider failures (0.3 development)
+<a name="provider-failures-03-development"></a>
+
+### Provider failures
 
 For a newly configured native adaptive goal, an experimental option prevents
 HTTP 500/502/503/504 responses from consuming repeated fresh decisions:
@@ -537,7 +545,7 @@ cleanup, but their outputs are ordinary context. Native inspection still reads
 persisted local workspace files; it cannot certify unsaved editor state. The
 complete enabled catalog is bound across restarts. Changing capabilities requires
 explicit eligible recovery rather than silently altering retained work. See the
-[client lifecycle proof (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-client-adaptive/README.md).
+[client lifecycle proof (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-acp-client-adaptive/README.md).
 
 The historical assessed attached lifecycle profile used concrete client-supplied
 stdio and loopback Streamable HTTP MCP servers. The current Unix assessed
@@ -609,12 +617,12 @@ from live configuration and checks the retained binding; it does not revive an
 old process or replay an external action. The historical deterministic local
 lifecycle control checks stdio process-root/group reaping and HTTP-session
 `DELETE`, not observed stdio EOF or exactly-once remote effects. The current
-[external-child guardian control (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-external-child-guardian/README.md)
+[external-child guardian control (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-acp-external-child-guardian/README.md)
 separately qualifies one local Darwin/Unix stdio child after discovery and before
 `tools/call`: an ACP hard kill leaves the fresh load fenced while the controller
 observes the guardian and exact child group absent. That predecessor does not
 qualify a durable closure receipt, actual `EPIPE`, or general dispatch/reply/
-persistence behavior. The later [guarded external-dispatch fence (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-18-acp-external-dispatch-fence/README.md)
+persistence behavior. The later [guarded external-dispatch fence (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-18-acp-external-dispatch-fence/README.md)
 qualifies one D-to-A crash window in this guarded local-stdio path: durable intent
 precedes one `tools/call`, its controlled effect is observed without a reply, and
 fresh recovery keeps the active reservation `needs_attention` without replay. An
@@ -623,7 +631,7 @@ transport. It does not establish observed reply-to-persistence or
 persistence-to-closure behavior, exactly-once/reconciliation, HTTP/multiple or
 escaped servers, Linux, generic supervision, production readiness or a release.
 
-The later [uncertain-effect fence (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-uncertain-effect/README.md)
+The later [uncertain-effect fence (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-acp-uncertain-effect/README.md)
 adds a concrete lost-reply cancellation control within that admitted stdio scope.
 In this control, a local effect is observed by the fixture but its receipt is
 unknown; the active period remains `needs_attention` with its full reservation
@@ -709,7 +717,9 @@ retry permission. There is no recovery command that simply clears that fence;
 reconciliation requires evidence of what happened. The supervisor reports the
 attention state and awaits resolution instead of marking success.
 
-### Explicitly supersede a retained execution (0.3 development)
+<a name="explicitly-supersede-a-retained-execution-03-development"></a>
+
+### Explicitly supersede a retained execution
 
 An unfinished recursive execution can be archived explicitly when its retained
 tree needs replacement. This admits an already-settled source or an active
@@ -737,7 +747,7 @@ and directory identities; copied/imported directories or legacy receipts cannot
 authorize this path. The ordinary state reader stays limited to 32 MiB, while
 the explicit recovery may read the exact larger state approved in the request.
 Reports and journals keep their existing bounds. Missing state, uncertain effects
-or incomplete cleanup remain fenced. See the [closed-active recovery controls (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-closed-active-recovery/README.md).
+or incomplete cleanup remain fenced. See the [closed-active recovery controls (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-closed-active-recovery/README.md).
 
 The captured `goal_history` schema then additionally offers:
 
@@ -750,7 +760,7 @@ observations, `next_offset` within a page and `next_page` between archive pages.
 `view=full` retains the complete public projection. Retrieval verifies the
 captured hash roots and uses bounded index/page reads; it does not make old
 checks fresh. These fields are absent from ordinary goals without an archive.
-See the [scoped qualification (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-execution-supersession/README.md).
+See the [scoped qualification (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-execution-supersession/README.md).
 
 After three settled periods with identical declared progress, no tool/child work
 and unchanged input, the host asks what should change. It records `blocked` while
@@ -766,7 +776,7 @@ default. Each traced period has its own file. Open it with
 Details and coverage limits are in [tracing](TRACING.md). Scripted lifecycle
 controls do not prove week-scale model competence or superiority over other agents.
 
-One [real Kimi goal qualification (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-16-kimi-goal-live/README.md)
+One [real Kimi goal qualification (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-16-kimi-goal-live/README.md)
 passes three explicitly instructed work periods, a question wait with zero model
 calls, automatic resumption after the answer and independently accepted artifacts.
 It used 10 requests and 57.485 seconds. This small lifecycle observation does not

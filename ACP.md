@@ -7,25 +7,25 @@ controls into an editor or another application. Start an advisory matter
 with a decision question in the CLI, then open that workspace in ACP.
 [Ask for advice](GROUNDED_REVIEW.md#ask-for-advice)
 
-In the v0.3 development workflow a reviewer can inspect
+In v0.3.0 a reviewer can inspect
 a matter, hold a nested investigation and resume after a correction. A
 scripted installed-client test exercised these controls during a child's
 in-flight return. The separate stdio MCP server lets agents read or verify
 evidence and rule results for one pinned database, scope and pair of dates.
 [Grounded review and MCP](GROUNDED_REVIEW.md) · [Consultant controls](REGTECH.md#the-consultant-can-step-in-throughout-a-review)
 
-Spine v0.2.1 implements stable **Agent Client Protocol (ACP) v1** over
+Spine v0.3.0 implements **Agent Client Protocol (ACP) v1** over
 stdin/stdout. It uses the official Rust SDK pinned to `5.3.0` and the same
 execution core, provider budgets, task policies and MCP adapters as the CLI.
 The published package includes ACP and embedded project memory. Protocol and
 lifecycle controls, together with the separate two-task AUTO qualification, are
-recorded in [the integration release proof (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-15-v0.2-integration/README.md).
+recorded in [the integration release proof (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-15-v0.2-integration/README.md).
 Those two AUTO coding passes do not establish matched AUTO parity or broad reliability.
-The separately frozen [general-purpose study (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-15-general-tasks/README.md)
+The separately frozen [general-purpose study (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-15-general-tasks/README.md)
 adds research/operations CLI evidence with explicit benchmark limits; it is not a
 paid ACP trial.
 
-The [0.3 release plan (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/NEXT_RELEASE_PLAN.md) records qualification results.
+The [0.3 release plan (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/NEXT_RELEASE_PLAN.md) records qualification results.
 The 0.3 host preserves a genuine model-declared root blocker as
 `root_blocker: {task_id, reason}` in the private execution report and as bounded
 text in the ACP final answer. That answer survives session reload and appears in
@@ -80,7 +80,7 @@ In particular,
 `workspace.inspect_artifact` requires the client's exact approval. Inspection
 uses the native workspace reader, not a client filesystem operation. Parent
 assessment and independent review retain the same goal account and acceptance
-boundaries described in [the goal guide](GOALS.md#adaptive-verification-03-development).
+boundaries described in [the goal guide](GOALS.md#adaptive-verification).
 
 The native attached profile captures the public session-history prefix that
 existed before its initiating prompt. Its execution profile and report bind the
@@ -102,7 +102,7 @@ or model work. Catalog drift is detected after fresh discovery, then rejects bef
 correction/model work. Migrating a retained execution requires an explicit
 eligible `goal rebase`, preserving spend and review consumption; it cannot broaden
 scope, refund spending or skip external configuration/catalog admission.
-See [the exact rebase restrictions](GOALS.md#explicitly-supersede-a-retained-execution-03-development).
+See [the exact rebase restrictions](GOALS.md#explicitly-supersede-a-retained-execution).
 
 External results remain ordinary context. Their name, annotation, output or a
 server-written file cannot create native inspection/evidence authority, semantic
@@ -117,17 +117,17 @@ verified bounded stdio process-root/group reaping and Streamable-HTTP session
 `DELETE` cleanup. It did not treat a stdio EOF observation or an exactly-once
 external side effect as the cleanup contract.
 
-The historical [external assessed ACP lifecycle proof (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-external-adaptive/README.md)
+The historical [external assessed ACP lifecycle proof (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-acp-external-adaptive/README.md)
 binds its former narrow exception to scripted local responses, one stdio and one
 loopback HTTP external call, catalog/configuration drift refusals, and cleanup.
 It records no real model generation, public-network MCP, Linux, editor-GUI,
 default-policy, efficacy or production-readiness claim. The current
-[external-child guardian proof (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-external-child-guardian/README.md)
+[external-child guardian proof (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-acp-external-child-guardian/README.md)
 qualifies only one local Darwin/Unix stdio child after discovery and before
 `tools/call`: the controller observes the guardian and exact child group absent
 after ACP hard kill, while a fresh load remains fenced. That predecessor is not
 a durable closure receipt, actual `EPIPE`, or generic dispatch/reply/persistence
-coverage. The later [guarded external-dispatch fence (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-18-acp-external-dispatch-fence/README.md)
+coverage. The later [guarded external-dispatch fence (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-18-acp-external-dispatch-fence/README.md)
 qualifies one D-to-A crash window in that guarded local-stdio path: durable intent
 precedes one `tools/call`, its controlled effect is observed without a reply, and
 fresh recovery fences the active reservation as `needs_attention` without replay.
@@ -135,10 +135,10 @@ An exact first-publication collision produces zero `tools/call` events before
 transport. It still does not qualify observed reply-to-persistence or
 persistence-to-closure behavior, exactly-once/reconciliation, HTTP/multi-server
 or escaped-child topology, Linux, generic supervision, production readiness, or
-a release. The earlier [concrete-client ACP control (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-client-adaptive/README.md)
+a release. The earlier [concrete-client ACP control (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-acp-client-adaptive/README.md)
 retains its own narrower historical scope.
 
-The later [uncertain external-effect fence (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/proofs/2026-11-17-acp-uncertain-effect/README.md)
+The later [uncertain external-effect fence (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-17-acp-uncertain-effect/README.md)
 exercises one already admitted local stdio tool whose effect is durably observed
 but whose reply is deliberately lost. Cancellation leaves the attached goal
 `needs_attention` with its reservation and exact unsettled call, while reload
@@ -232,7 +232,7 @@ loading a session does not silently resume a failed execution checkpoint.
 
 ## Read and verify matter evidence
 
-In the 0.3 development build, check
+With v0.3.0, check
 `agentCapabilities._meta["com.spine.evidence"]` in the `initialize` response.
 It advertises `method`, `version` and `operations`. Version 1 lets an
 application search the matter's sources, inspect its advisory report and replay

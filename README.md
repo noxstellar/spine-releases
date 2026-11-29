@@ -1,12 +1,11 @@
 # Spine
 
-> **Version scope:** This public copy preserves the guide’s release and development labels. Features marked unreleased are not available in an older installed binary. Private-source links require repository access.
-
-Spine is a **regulatory advisor and document assessment harness** for law,
-regulations, compliance obligations and the policies and standards they cite. Ask what to do next,
-which options the evidence supports or what information would change a
-decision. Spine binds the question to a subject, a rule set, an effective
-date and a cutoff for what was known. [Ask for advice](GROUNDED_REVIEW.md#ask-for-advice)
+Spine is a **recursive Rust agent harness for law, regulation and compliance**.
+It answers questions and reviews documents against a bitemporal knowledge base
+that records when each rule applied and when it was known. A review can trace a
+definition or exception through referenced rules and return the exact passages
+and calculations behind an answer. AI recommendations stay provisional and
+available for human review. [Ask for advice](GROUNDED_REVIEW.md#ask-for-advice)
 
 | Part of an answer or assessment | What can be verified |
 | --- | --- |
@@ -14,10 +13,10 @@ date and a cutoff for what was known. [Ask for advice](GROUNDED_REVIEW.md#ask-fo
 | Encoded rule result | Replay the supported operation with its pinned rule and cited inputs. The result depends on the supplied rule and the accuracy of its encoding. |
 | AI judgment | Inspect the proposed action, the rationale and the sources cited. A human decides whether to adopt the recommendation and can sign off on the exact candidate. |
 
-**The regulatory commands require Spine v0.3.** Run `spine --version` to
-check your installation. v0.2.1 provides the recursive runtime, MCP client,
-ACP sessions and project memory. In v0.3, applications can query a dated
-matter over MCP and use ACP to supervise a recursive review.
+**Spine v0.3.0 is the stable release for Apple Silicon macOS.** Use the CLI
+for local matters, MCP to query and verify evidence from another agent, and
+ACP to supervise a recursive review from an application. Run `spine --version`
+to check your installation.
 [Download the latest stable release](https://github.com/noxstellar/spine-releases/releases/latest) · [Replay a filing answer offline](GROUNDED_REVIEW.md#replay-an-example-answer-offline) · [Compliance example](REGTECH.md)
 
 [Why Spine?](#why-use-spine) · [Install](#install) · [Setup](#set-up-once) · [Measurements](#qualification)
@@ -44,6 +43,13 @@ and revise the assignment. [Durable review controls](GOALS.md#hold-a-recursive-r
 A hold and a recorded answer survive a restart in the tested review
 workflow. The host tracks the task tree, spending and outstanding effects.
 Model accuracy still needs independent assessment on each proposed use.
+
+### What about mathematical proofs?
+
+Formal proof search is on the roadmap. The proposed workflow would delegate
+lemmas to child tasks, reuse checked lemmas and have Lean verify the final
+theorem. v0.3.0 ships evidence replay and encoded rule checks for regulatory
+matters. [Mathematical proof search on the roadmap](GROUNDED_REVIEW.md#mathematical-proof-search-on-the-roadmap)
 
 ### How does it compare with Codex and Claude Code?
 
@@ -115,20 +121,19 @@ Model access depends on your provider account; examples are not quality guarante
 
 ## Run
 
-For v0.3, the grounded review walkthrough covers offline source selection,
-checking a rule and serving a scoped proof over MCP.
-To try the task interface introduced before v0.3, use a disposable
-workspace containing sample notes. [Grounded review walkthrough](GROUNDED_REVIEW.md)
+Try the fictional filing matter. Download the example register as
+`filing-register.json` and run these commands in a fresh directory. They
+show which rules and client records applied on March 31 using only what the
+register knew on April 1. [Filing register](filing-register.json)
 
 ```sh
-spine run ./sample "Summarize the meeting notes and cite each unresolved question."
+spine matter build filing-register.json filing.sqlite
+spine matter view filing.sqlite example-subsidiary EXAMPLE 2026-03-31 2026-04-01 \
+  --expect-sha256 64b07f30da82a1f6becd0106206b68f7f31ace2bf608f1a60514e3e74a7e82af
 ```
 
-The ordinary run has writable workspace tools. Type a new instruction and
-press Enter to steer it. Reports are saved outside the workspace.
-
-Use `spine --help` for custom endpoints, Docker contexts and the original task-file
-interface. Re-run the installer to update to the latest official release.
+To replay the submitted advice, check its two cited passages and the recorded
+25-day interval against the handbook's 30-day limit. [Verify the filing answer](GROUNDED_REVIEW.md#replay-an-example-answer-offline)
 
 ## Recursive work and native tools
 
@@ -140,9 +145,8 @@ sibling transcripts are not inherited wholesale; workspace files remain shared.
 
 For a regulatory review, a parent could assign a disputed amendment to a
 child, then inspect the cited paragraph before relating it to a client record.
-**v0.2.1 executes children sequentially**; recursion can improve task organization
-but is no guarantee of better answers, lower cost or faster completion. AUTO
-allows simple tasks to stay direct.
+Spine v0.3.0 executes children sequentially. The parent resumes after the
+child returns its evidence. AUTO allows simple tasks to stay direct.
 
 The native Docker tools list, read, search, write and edit files and run commands
 as explicit argv arrays. Use Bash explicitly, such as `bash -lc`, when a shell is
@@ -257,21 +261,18 @@ release by default. To pin a version:
 curl -fsSL https://raw.githubusercontent.com/noxstellar/spine-releases/main/install.sh | sh -s -- 0.3.0
 ```
 
-The pipeline publishes a nightly prerelease after successful checks on each
-private source `main` push. This trigger takes effect when the workflow is merged
-into `main`; current official releases use the proven tag path. Nightlies are opt-in:
-replace `0.3.0` above with a complete version from the
-[release list](https://github.com/noxstellar/spine-releases/releases), such as
-`0.2.1-nightly.20261115.42.1`. Versions and download assets are never overwritten.
-Nightly checks establish build and test results, not new model benchmark results.
+Stable releases are published from source tags. To install a published
+prerelease, pass its full version to the installer. Published releases and
+their assets are immutable. [Release list](https://github.com/noxstellar/spine-releases/releases)
 
 ## Qualification
 
-The v0.3 release checks exercise exact source quotations, dated rule selection,
-document intake, deterministic calculations and recursive supervision. Replay
-a filing answer, an invoice correction and a contractual deadline locally with
-the supplied inputs. Independent professional grading of AI recommendations on
-unfamiliar matters is planned after release. [Filing example](GROUNDED_REVIEW.md#replay-an-example-answer-offline) · [Invoice and incident assessments](policy-assessments.md)
+The v0.3.0 release passed all seven build, test and publication jobs. The four
+Linux and macOS test jobs covered exact source quotations, dated rule selection,
+document intake, deterministic calculations and recursive supervision. A clean
+installation from the public release reproduced the law, measurement, filing,
+invoice and contract examples. Independent professional grading of advice on
+unfamiliar matters remains open. [v0.3.0 release](https://github.com/noxstellar/spine-releases/releases/tag/v0.3.0) · [Filing example](GROUNDED_REVIEW.md#replay-an-example-answer-offline) · [Invoice and incident assessments](policy-assessments.md)
 
 On eight fictional dated searches on candidate `ea4c01f7`, lexical retrieval
 found 8 of 24 required provision occurrences. Following declared references

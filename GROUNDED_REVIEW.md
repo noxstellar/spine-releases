@@ -2,8 +2,10 @@
 
 > **Version scope:** This public copy preserves the guide’s release and development labels. Features marked unreleased are not available in an older installed binary. Private-source links require repository access.
 
-Spine answers questions about laws, regulations and compliance rules. It can
-assess a submitted invoice, contract or assessment against those same rules.
+Spine is a recursive Rust agent harness for questions about laws, regulations
+and compliance rules. It can assess a submitted invoice, contract or assessment
+against those same rules. Its bitemporal knowledge base records when each
+version applied and when it entered the source register.
 Standards and policies enter the matter when they govern that decision or
 are cited by a governing provision. The person asking supplies the authoritative corpus,
 the subject, the jurisdiction or rule set, the effective date and the cutoff
@@ -356,10 +358,10 @@ remain available to applications that explicitly configure them.
 
 The regression suite covers public-source replay, earlier and later
 cutoffs, missing authority, tampered citations and verdicts, MCP calls over
-stdio and human review during a nested task. The v0.3 release uses reproducible
-automated domain examples. After release, manual trials and independent
-assessment on unfamiliar matters can measure professional judgment quality
-for a specified model and build. [Release criteria (private source)](https://github.com/noxstellar/spine/blob/c73b6b61204d044c055fd9bef21e98f9da0d3cec/rust/NEXT_RELEASE_PLAN.md) · [Regulatory application](REGTECH.md)
+stdio and human review during a nested task. The public v0.3.0 installation
+passed the automated domain examples. Independent evaluation of model
+recommendations on unfamiliar matters remains open.
+[Release qualification (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/proofs/2026-11-29-v0.3.0/README.md) · [Regulatory application](REGTECH.md)
 
 From the Rust source directory, run the public examples and integration
 controls locally. The recursive scenario uses scripted responses over
@@ -477,3 +479,12 @@ file and extractor.
 Run `cargo test --locked --all-features --test matter_documents_cli -- --show-output`
 in `rust/` to replay the invoice intake and curator publication controls. The
 PDF control reports whether it exercised the installed Poppler executable.
+
+## Mathematical proof search on the roadmap
+
+Spine v0.3.0 verifies that a citation matches the dated source and that an
+encoded calculation reproduces its result. A proposed extension would let a
+parent split a formal theorem into lemmas, have child tasks propose proofs,
+and reuse the lemmas that Lean checks. The final theorem, assumptions, prover
+version and library version would be fixed so another person could replay the
+proof. This is a post-v0.3 research goal. [Proof-search proposal (private source)](https://github.com/noxstellar/spine/blob/f8fe4259c1faa9202e5cb6215edd24d2075efc72/rust/NEXT_RELEASE_PLAN.md#mathematical-proof-search-after-v03)
