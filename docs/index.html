@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spine</title>
+<meta name="description" content="Spine is a recursive Rust agent harness for law, regulation and compliance: dated rules from a bitemporal knowledge base, exact cited passages, replayable rule checks and human sign-off.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 64 64' width='64' height='64' role='img' aria-label='Spine logo' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='64' height='64' rx='14' fill='%236b3fd4'/%3E%3Cg fill='%23ffffff' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M42.54 12.43 41.59 11.74 40.61 11.13 39.58 10.59 38.53 10.13 37.46 9.75 36.38 9.44 35.28 9.20 34.17 9.03 33.05 8.93 31.94 8.90 31.96 15.90 32.65 15.92 33.33 15.98 34.01 16.08 34.67 16.23 35.32 16.41 35.95 16.64 36.56 16.90 37.14 17.21 37.68 17.54 38.19 17.92Z'/%3E%3Cpath d='M27.15 9.56 26.07 9.91 25.01 10.32 23.97 10.81 22.96 11.38 21.99 12.03 21.06 12.76 20.18 13.57 19.37 14.47 18.63 15.45 17.98 16.51 24.12 19.88 24.41 19.40 24.76 18.94 25.15 18.50 25.60 18.09 26.09 17.70 26.62 17.35 27.19 17.03 27.78 16.75 28.40 16.51 29.04 16.30Z'/%3E%3Cpath d='M16.51 21.79 16.53 23.09 16.71 24.38 17.02 25.62 17.46 26.82 18.01 27.95 18.67 29.00 19.41 29.98 20.23 30.87 21.11 31.68 22.04 32.41 26.12 26.72 25.63 26.34 25.18 25.93 24.78 25.49 24.43 25.03 24.13 24.55 23.89 24.06 23.71 23.56 23.58 23.05 23.51 22.55 23.50 22.04Z'/%3E%3Cpath d='M26.47 34.63 27.56 34.95 28.66 35.19 29.77 35.36 30.88 35.47 32.00 35.50 32.69 35.52 33.37 35.58 34.05 35.69 34.71 35.84 35.36 36.02 37.53 29.37 36.44 29.05 35.34 28.81 34.23 28.64 33.12 28.53 32.00 28.50 31.31 28.48 30.63 28.42 29.95 28.31 29.29 28.16 28.64 27.98Z'/%3E%3Cpath d='M37.88 37.28 38.37 37.66 38.82 38.07 39.22 38.51 39.57 38.97 39.87 39.45 40.11 39.94 40.29 40.44 40.42 40.95 40.49 41.45 40.50 41.96 47.49 42.21 47.47 40.91 47.29 39.62 46.98 38.38 46.54 37.18 45.99 36.05 45.33 35.00 44.59 34.02 43.77 33.13 42.89 32.32 41.96 31.59Z'/%3E%3Cpath d='M39.88 44.12 39.59 44.60 39.24 45.06 38.85 45.50 38.40 45.91 37.91 46.30 37.38 46.65 36.81 46.97 36.22 47.25 35.60 47.49 34.96 47.70 36.85 54.44 37.93 54.09 38.99 53.68 40.03 53.19 41.04 52.62 42.01 51.97 42.94 51.24 43.82 50.43 44.63 49.53 45.37 48.55 46.02 47.49Z'/%3E%3Cpath d='M32.04 48.10 31.35 48.08 30.67 48.02 29.99 47.92 29.33 47.77 28.68 47.59 28.05 47.36 27.44 47.10 26.86 46.79 26.32 46.46 25.81 46.08 21.46 51.57 22.41 52.26 23.39 52.87 24.42 53.41 25.47 53.87 26.54 54.25 27.62 54.56 28.72 54.80 29.83 54.97 30.95 55.07 32.06 55.10Z'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f8f7fc; --panel: #ffffff; --ink: #1c1a29; --muted: #5d5a6e; --line: #e1ddee;
+  --accent: #6b3fd4; --accent-ink: #ffffff; --code: #f0edf8; --good: #2b8a3e; --warn: #9a5b00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #110f19; --panel: #191623; --ink: #ebe8f5; --muted: #a29db8; --line: #2c2840;
+    --accent: #a98bff; --accent-ink: #110f19; --code: #221e31; --good: #69db7c; --warn: #ffc078;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #110f19; --panel: #191623; --ink: #ebe8f5; --muted: #a29db8; --line: #2c2840;
+  --accent: #a98bff; --accent-ink: #110f19; --code: #221e31; --good: #69db7c; --warn: #ffc078;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+header { border-bottom: 1px solid var(--line); background: var(--panel); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; }
+nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+nav a:hover { color: var(--ink); }
+.hero { padding: 64px 0 44px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+.chip { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; margin-bottom: 14px; }
+.hero h1 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.12; margin: 0 0 16px; letter-spacing: -.5px; }
+.hero p { font-size: 18.5px; color: var(--muted); max-width: 680px; margin: 0 0 26px; }
+.hero-art svg { width: 200px; height: 200px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 11px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+section { padding: 44px 0; border-top: 1px solid var(--line); }
+section h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -.2px; }
+section h3 { margin: 24px 0 8px; font-size: 18px; }
+.lead { color: var(--muted); margin: 0 0 22px; max-width: 760px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 0; color: var(--muted); }
+.card a { font-size: 14.5px; }
+.cmd { position: relative; background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 14px 92px 14px 16px; font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; white-space: pre; margin: 0 0 12px; }
+.copy { position: absolute; top: 9px; right: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
+.note { color: var(--muted); font-size: 14.5px; margin: 8px 0 0; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 15px; }
+th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+.tablewrap { overflow-x: auto; }
+.example { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 16px 18px; color: var(--ink); max-width: 820px; }
+ul.plain { margin: 0; padding-left: 20px; }
+ul.plain li { margin-bottom: 6px; }
+code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+@media (max-width: 720px) { .hero { grid-template-columns: 1fr; padding: 44px 0 32px; } .hero-art { display: none; } nav a { margin-left: 12px; font-size: 14px; } nav a.hide-s { display: none; } td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><svg viewBox="0 0 64 64" width="28" height="28" role="img" aria-label="Spine logo" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#6b3fd4"/><g fill="#ffffff" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"><path d="M42.54 12.43 41.59 11.74 40.61 11.13 39.58 10.59 38.53 10.13 37.46 9.75 36.38 9.44 35.28 9.20 34.17 9.03 33.05 8.93 31.94 8.90 31.96 15.90 32.65 15.92 33.33 15.98 34.01 16.08 34.67 16.23 35.32 16.41 35.95 16.64 36.56 16.90 37.14 17.21 37.68 17.54 38.19 17.92Z"/><path d="M27.15 9.56 26.07 9.91 25.01 10.32 23.97 10.81 22.96 11.38 21.99 12.03 21.06 12.76 20.18 13.57 19.37 14.47 18.63 15.45 17.98 16.51 24.12 19.88 24.41 19.40 24.76 18.94 25.15 18.50 25.60 18.09 26.09 17.70 26.62 17.35 27.19 17.03 27.78 16.75 28.40 16.51 29.04 16.30Z"/><path d="M16.51 21.79 16.53 23.09 16.71 24.38 17.02 25.62 17.46 26.82 18.01 27.95 18.67 29.00 19.41 29.98 20.23 30.87 21.11 31.68 22.04 32.41 26.12 26.72 25.63 26.34 25.18 25.93 24.78 25.49 24.43 25.03 24.13 24.55 23.89 24.06 23.71 23.56 23.58 23.05 23.51 22.55 23.50 22.04Z"/><path d="M26.47 34.63 27.56 34.95 28.66 35.19 29.77 35.36 30.88 35.47 32.00 35.50 32.69 35.52 33.37 35.58 34.05 35.69 34.71 35.84 35.36 36.02 37.53 29.37 36.44 29.05 35.34 28.81 34.23 28.64 33.12 28.53 32.00 28.50 31.31 28.48 30.63 28.42 29.95 28.31 29.29 28.16 28.64 27.98Z"/><path d="M37.88 37.28 38.37 37.66 38.82 38.07 39.22 38.51 39.57 38.97 39.87 39.45 40.11 39.94 40.29 40.44 40.42 40.95 40.49 41.45 40.50 41.96 47.49 42.21 47.47 40.91 47.29 39.62 46.98 38.38 46.54 37.18 45.99 36.05 45.33 35.00 44.59 34.02 43.77 33.13 42.89 32.32 41.96 31.59Z"/><path d="M39.88 44.12 39.59 44.60 39.24 45.06 38.85 45.50 38.40 45.91 37.91 46.30 37.38 46.65 36.81 46.97 36.22 47.25 35.60 47.49 34.96 47.70 36.85 54.44 37.93 54.09 38.99 53.68 40.03 53.19 41.04 52.62 42.01 51.97 42.94 51.24 43.82 50.43 44.63 49.53 45.37 48.55 46.02 47.49Z"/><path d="M32.04 48.10 31.35 48.08 30.67 48.02 29.99 47.92 29.33 47.77 28.68 47.59 28.05 47.36 27.44 47.10 26.86 46.79 26.32 46.46 25.81 46.08 21.46 51.57 22.41 52.26 23.39 52.87 24.42 53.41 25.47 53.87 26.54 54.25 27.62 54.56 28.72 54.80 29.83 54.97 30.95 55.07 32.06 55.10Z"/></g></svg> Spine</a>
+    <nav>
+      <a href="#verify">Verify</a>
+      <a href="#install">Install</a>
+      <a class="hide-s" href="#how">How it works</a>
+      <a href="#releases">Releases</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <span class="chip">v0.3.0 &middot; Apple Silicon macOS</span>
+    <h1>A recursive agent harness for law, regulation and compliance.</h1>
+    <p>Spine answers questions and reviews documents against a bitemporal knowledge base that records when each rule applied and when it was known. It traces a definition or exception through referenced rules and returns the exact passages and calculations behind an answer. AI recommendations stay provisional until a person decides.</p>
+    <div class="btns">
+      <a class="btn primary" href="#install">Install Spine</a>
+      <a class="btn" href="https://github.com/noxstellar/spine-releases/blob/main/GROUNDED_REVIEW.md#replay-an-example-answer-offline">Replay a filing answer offline</a>
+      <a class="btn" href="https://github.com/noxstellar/spine-releases/blob/main/REGTECH.md">Compliance example</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 64 64" width="200" height="200" role="img" aria-label="Spine logo" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#6b3fd4"/><g fill="#ffffff" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"><path d="M42.54 12.43 41.59 11.74 40.61 11.13 39.58 10.59 38.53 10.13 37.46 9.75 36.38 9.44 35.28 9.20 34.17 9.03 33.05 8.93 31.94 8.90 31.96 15.90 32.65 15.92 33.33 15.98 34.01 16.08 34.67 16.23 35.32 16.41 35.95 16.64 36.56 16.90 37.14 17.21 37.68 17.54 38.19 17.92Z"/><path d="M27.15 9.56 26.07 9.91 25.01 10.32 23.97 10.81 22.96 11.38 21.99 12.03 21.06 12.76 20.18 13.57 19.37 14.47 18.63 15.45 17.98 16.51 24.12 19.88 24.41 19.40 24.76 18.94 25.15 18.50 25.60 18.09 26.09 17.70 26.62 17.35 27.19 17.03 27.78 16.75 28.40 16.51 29.04 16.30Z"/><path d="M16.51 21.79 16.53 23.09 16.71 24.38 17.02 25.62 17.46 26.82 18.01 27.95 18.67 29.00 19.41 29.98 20.23 30.87 21.11 31.68 22.04 32.41 26.12 26.72 25.63 26.34 25.18 25.93 24.78 25.49 24.43 25.03 24.13 24.55 23.89 24.06 23.71 23.56 23.58 23.05 23.51 22.55 23.50 22.04Z"/><path d="M26.47 34.63 27.56 34.95 28.66 35.19 29.77 35.36 30.88 35.47 32.00 35.50 32.69 35.52 33.37 35.58 34.05 35.69 34.71 35.84 35.36 36.02 37.53 29.37 36.44 29.05 35.34 28.81 34.23 28.64 33.12 28.53 32.00 28.50 31.31 28.48 30.63 28.42 29.95 28.31 29.29 28.16 28.64 27.98Z"/><path d="M37.88 37.28 38.37 37.66 38.82 38.07 39.22 38.51 39.57 38.97 39.87 39.45 40.11 39.94 40.29 40.44 40.42 40.95 40.49 41.45 40.50 41.96 47.49 42.21 47.47 40.91 47.29 39.62 46.98 38.38 46.54 37.18 45.99 36.05 45.33 35.00 44.59 34.02 43.77 33.13 42.89 32.32 41.96 31.59Z"/><path d="M39.88 44.12 39.59 44.60 39.24 45.06 38.85 45.50 38.40 45.91 37.91 46.30 37.38 46.65 36.81 46.97 36.22 47.25 35.60 47.49 34.96 47.70 36.85 54.44 37.93 54.09 38.99 53.68 40.03 53.19 41.04 52.62 42.01 51.97 42.94 51.24 43.82 50.43 44.63 49.53 45.37 48.55 46.02 47.49Z"/><path d="M32.04 48.10 31.35 48.08 30.67 48.02 29.99 47.92 29.33 47.77 28.68 47.59 28.05 47.36 27.44 47.10 26.86 46.79 26.32 46.46 25.81 46.08 21.46 51.57 22.41 52.26 23.39 52.87 24.42 53.41 25.47 53.87 26.54 54.25 27.62 54.56 28.72 54.80 29.83 54.97 30.95 55.07 32.06 55.10Z"/></g></svg></div>
+</div>
+
+<section id="verify">
+  <div class="wrap">
+    <h2>What you can verify</h2>
+    <p class="lead">Every part of an answer or assessment says how it can be checked.</p>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Part of an answer</th><th>What can be verified</th></tr>
+      <tr><td>Source fact</td><td>Replay a pinned bitemporal database and reproduce the eligible issuer, edition, locator and exact quoted passage. Missing or overlapping records stay visible.</td></tr>
+      <tr><td>Encoded rule result</td><td>Replay the supported operation with its pinned rule and cited inputs. The result depends on the supplied rule and the accuracy of its encoding.</td></tr>
+      <tr><td>AI judgment</td><td>Inspect the proposed action, the rationale and the sources cited. A person decides whether to adopt the recommendation and can sign off on the exact candidate.</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Why Spine?</h2>
+    <div class="example">Suppose an organization corrects a policy in August with effect from May. Someone reviewing a June decision needs the June rule as recorded in June. Someone reopening the same decision in September may need the correction. Spine keeps the effective date and the recorded cutoff independent and can reproduce both views of the same source database.</div>
+    <div class="grid" style="margin-top:18px">
+      <div class="card"><h3>Recursive call and return</h3><p>A parent asks a child to trace a disputed clause or edition. The child works under the same sources, dates and budget and returns findings, evidence references and open questions, not its whole transcript. <a href="https://github.com/noxstellar/spine-releases/blob/main/GOALS.md#hold-a-recursive-review">Durable review controls</a></p></div>
+      <div class="card"><h3>Built for long work</h3><p>A hold and a recorded answer survive a restart in the tested review workflow. The host tracks the task tree, spending and outstanding effects. Model accuracy still needs independent assessment for each use.</p></div>
+      <div class="card"><h3>People stay in charge</h3><p>The reviewer can inspect either branch of the work, request a hold and revise the assignment. Recommendations stay provisional until a person signs off.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="lead">Apple Silicon macOS. No Rust toolchain, GitHub login or administrator access is needed. The installer verifies checksums and installs under <code>~/.local</code>.</p>
+    <div class="cmd"><button class="copy">Copy</button>curl -fsSL https://raw.githubusercontent.com/noxstellar/spine-releases/main/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+spine --version</div>
+    <h3>Set up once</h3>
+    <div class="cmd"><button class="copy">Copy</button>spine setup</div>
+    <p class="note">Choose a provider and model: a local Ollama model, OpenAI, or Claude through OpenRouter. Setup stores settings and keys in a private configuration file outside your project and makes no model requests. Native tools run in a Docker worker by default; <code>spine setup --tools external</code> uses the tools of your ACP client and MCP servers instead. <a href="https://github.com/noxstellar/spine-releases/blob/main/CONFIGURATION.md">Configuration</a> &middot; <a href="https://github.com/noxstellar/spine-releases/blob/main/OPERATIONS.md">Tool host settings</a></p>
+    <h3>Try the fictional filing matter</h3>
+    <p class="note" style="margin:0 0 10px">Which rules and client records applied on March 31, using only what the register knew on April 1. Download <a href="https://github.com/noxstellar/spine-releases/blob/main/filing-register.json">filing-register.json</a> into a fresh directory first.</p>
+    <div class="cmd"><button class="copy">Copy</button>spine matter build filing-register.json filing.sqlite
+spine matter view filing.sqlite example-subsidiary EXAMPLE 2026-03-31 2026-04-01 \
+  --expect-sha256 64b07f30da82a1f6becd0106206b68f7f31ace2bf608f1a60514e3e74a7e82af</div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Three ways in</h2>
+    <div class="grid">
+      <div class="card"><h3>CLI</h3><p>Local matters and runs: <code>spine run ./work "your goal"</code>. AUTO lets the model choose direct actions or scoped child tasks; <code>--mode direct</code> or <code>--mode recursive</code> decide for it.</p></div>
+      <div class="card"><h3>MCP</h3><p>When another agent needs verified source evidence, it queries and verifies it through Spine's MCP server. <a href="https://github.com/noxstellar/spine-releases/blob/main/CONFIGURATION.md">Configuration</a></p></div>
+      <div class="card"><h3>ACP</h3><p>When an application needs sessions, steering and human review, it supervises a recursive review over ACP. <a href="https://github.com/noxstellar/spine-releases/blob/main/ACP.md">ACP integration</a> &middot; <a href="https://github.com/noxstellar/spine-releases/blob/main/EDITORS.md">Editor setup</a></p></div>
+    </div>
+    <h3>Shared limits</h3>
+    <p class="note" style="margin-top:0">Children share the budget for steps, tools, time, tasks, depth and provider requests. Delegation and steering never reset what was spent. The native worker has no network: supply source files, or connect MCP search and retrieval tools through ACP.</p>
+    <h3>On the roadmap: mathematical proof search</h3>
+    <p class="note" style="margin-top:0">The proposed workflow would delegate lemmas to child tasks, reuse checked lemmas and have Lean verify the final theorem. v0.3.0 ships evidence replay and encoded rule checks for regulatory matters. <a href="https://github.com/noxstellar/spine-releases/blob/main/GROUNDED_REVIEW.md#mathematical-proof-search-on-the-roadmap">Read more</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Measured, with its limits</h2>
+    <ul class="plain">
+      <li>The v0.3.0 release passed all seven build, test and publication jobs, covering exact source quotations, dated rule selection, document intake, deterministic calculations and recursive supervision.</li>
+      <li>A clean installation from the public release reproduced the law, measurement, filing, invoice and contract examples.</li>
+      <li>Independent professional grading of advice on unfamiliar matters remains open, and the published comparisons with other harnesses cover specific recorded tasks only.</li>
+    </ul>
+    <p class="note"><a href="https://github.com/noxstellar/spine-releases#qualification">All measurements and their conditions</a></p>
+  </div>
+</section>
+
+<section id="releases">
+  <div class="wrap">
+    <h2>Releases</h2>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Version</th><th>What it brought</th></tr>
+      <tr><td>v0.3.0</td><td>Dated regulatory questions, document assessment and detached evidence replay. <a href="https://github.com/noxstellar/spine-releases/blob/main/public-rules.md">Law and standards</a> &middot; <a href="https://github.com/noxstellar/spine-releases/blob/main/policy-assessments.md">Invoice and incident assessments</a></td></tr>
+      <tr><td>v0.2.1</td><td>AUTO and recursive execution, ACP sessions, MCP and client tools, project memory.</td></tr>
+      <tr><td>v0.1.1</td><td>The first automated Rust binary release, with installer, provider setup and CI gates.</td></tr>
+    </table>
+    </div>
+    <p class="note">Releases and their assets are immutable. <a href="https://github.com/noxstellar/spine-releases/releases">All releases</a> &middot; pin a version: <code>sh -s -- 0.3.0</code> after the install line.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Spine &middot; &copy; noxstellar. Proprietary software: the <a href="https://github.com/noxstellar/spine-releases/blob/main/LICENSE">binary-use license</a> permits free personal and internal business use of official builds.
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.parentNode.textContent.replace(b.textContent, '').trim();
+    try { navigator.clipboard.writeText(text).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }, function () {}); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>
